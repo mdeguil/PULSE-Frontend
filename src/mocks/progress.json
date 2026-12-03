@@ -1,0 +1,23 @@
+{
+  "metrics": [
+    {
+      "metricId": "met-001",
+      "periodStart": "2026-11-30",
+      "periodEnd": "2026-12-06",
+      "metricType": "STREAK_DAYS",
+      "label": "Jours de suivi d'affilée",
+      "value": 4,
+      "unit": "jours"
+    },
+    {
+      "metricId": "met-002",
+      "periodStart": "2026-11-30",
+      "periodEnd": "2026-12-06",
+      "metricType": "CHALLENGES_ACTIVE",
+      "label": "Défis en cours",
+      "value": 1,
+      "unit": "participations"
+    }
+  ],
+  "weekActivity": ["DONE", "MISSED", "DONE", "DONE", "DONE", "DONE", "TODAY"]
+}

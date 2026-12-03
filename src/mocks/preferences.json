@@ -1,0 +1,8 @@
+{
+  "preferenceId": "pref-001",
+  "priorityTheme": "ACTIVITE",
+  "notifications": true,
+  "reminderFrequency": "QUOTIDIEN",
+  "preferredTime": "MATIN",
+  "challengeParticipation": true
+}

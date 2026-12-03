@@ -1,0 +1,53 @@
+[
+  {
+    "participationId": "part-001",
+    "joinedAt": "2026-11-02T08:30:00Z",
+    "progressValue": 6250,
+    "status": "ACTIVE",
+    "challenge": {
+      "challengeId": "chl-001",
+      "title": "8 000 pas par jour",
+      "category": "ACTIVITE",
+      "description": "Marcher au moins 8 000 pas chaque jour.",
+      "startDate": "2026-11-01",
+      "endDate": "2026-12-31",
+      "targetValue": 8000,
+      "unit": "pas/jour",
+      "status": "OPEN"
+    }
+  },
+  {
+    "participationId": "part-002",
+    "joinedAt": "2026-11-05T19:10:00Z",
+    "progressValue": 7.1,
+    "status": "ACTIVE",
+    "challenge": {
+      "challengeId": "chl-002",
+      "title": "Dormir 7 h 30",
+      "category": "SOMMEIL",
+      "description": "Dormir 7 h 30 par nuit en moyenne.",
+      "startDate": "2026-11-01",
+      "endDate": "2026-12-31",
+      "targetValue": 7.5,
+      "unit": "h/nuit",
+      "status": "OPEN"
+    }
+  },
+  {
+    "participationId": "part-003",
+    "joinedAt": "2026-10-01T12:00:00Z",
+    "progressValue": 10,
+    "status": "COMPLETED",
+    "challenge": {
+      "challengeId": "chl-003",
+      "title": "Respiration 10 min",
+      "category": "STRESS",
+      "description": "Pratiquer 10 minutes de respiration guidée par jour.",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-31",
+      "targetValue": 10,
+      "unit": "min/jour",
+      "status": "CLOSED"
+    }
+  }
+]
