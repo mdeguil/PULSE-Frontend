@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import MainLayout from '../components/layout/MainLayout'
+import ParticipationsProvider from '../context/ParticipationsProvider'
 import AdminPage from '../pages/admin'
 import ChallengeEditor from '../pages/admin/components/ChallengeEditor'
 import ChallengesList from '../pages/admin/components/ChallengesList'
@@ -20,24 +21,26 @@ function UserPage({ activeHref, children }: { activeHref: string; children: Reac
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/" element={<UserPage activeHref="/"><DashboardPage /></UserPage>} />
-        <Route path="/objectifs" element={<UserPage activeHref="/objectifs"><ObjectifsPage /></UserPage>} />
-        <Route path="/defis/:challengeId?" element={<UserPage activeHref="/defis"><DefisPage /></UserPage>} />
-        <Route path="/progression" element={<UserPage activeHref="/progression"><ProgressionPage /></UserPage>} />
-        <Route path="/profil" element={<UserPage activeHref="/profil"><ProfilPage /></UserPage>} />
-        <Route path="/admin" element={<AdminPage />}>
-          <Route index element={<Navigate to="defis" replace />} />
-          <Route path="defis" element={<ChallengesList />} />
-          <Route path="defis/nouveau" element={<ChallengeEditor />} />
-          <Route path="defis/:challengeId" element={<ChallengeEditor />} />
-          <Route path="contenus" element={<ContentsList />} />
-          <Route path="contenus/nouveau" element={<ContentEditor />} />
-          <Route path="contenus/:contentId" element={<ContentEditor />} />
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <ParticipationsProvider>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/" element={<UserPage activeHref="/"><DashboardPage /></UserPage>} />
+          <Route path="/objectifs" element={<UserPage activeHref="/objectifs"><ObjectifsPage /></UserPage>} />
+          <Route path="/defis/:challengeId?" element={<UserPage activeHref="/defis"><DefisPage /></UserPage>} />
+          <Route path="/progression" element={<UserPage activeHref="/progression"><ProgressionPage /></UserPage>} />
+          <Route path="/profil" element={<UserPage activeHref="/profil"><ProfilPage /></UserPage>} />
+          <Route path="/admin" element={<AdminPage />}>
+            <Route index element={<Navigate to="defis" replace />} />
+            <Route path="defis" element={<ChallengesList />} />
+            <Route path="defis/nouveau" element={<ChallengeEditor />} />
+            <Route path="defis/:challengeId" element={<ChallengeEditor />} />
+            <Route path="contenus" element={<ContentsList />} />
+            <Route path="contenus/nouveau" element={<ContentEditor />} />
+            <Route path="contenus/:contentId" element={<ContentEditor />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </ParticipationsProvider>
     </BrowserRouter>
   )
 }

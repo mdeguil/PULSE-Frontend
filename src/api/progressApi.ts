@@ -1,6 +1,7 @@
+import progressData from '../data/progress.json'
 import type { Progress } from '../types/progress.types'
-import { apiClient } from './apiClient'
+import { readJson } from './jsonData'
 
 export const progressApi = {
-  getMine: () => apiClient.get<Progress>('/me/progress'),
+  getMine: () => readJson<Progress>(progressData),
 }

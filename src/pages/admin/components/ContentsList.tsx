@@ -1,14 +1,13 @@
 import { useNavigate } from 'react-router'
-import { adminApi } from '../../../api/adminApi'
 import Button from '../../../components/ui/Button'
 import DataTable, { type Column } from '../../../components/ui/DataTable'
 import LinkButton from '../../../components/ui/LinkButton'
 import Notice from '../../../components/ui/Notice'
 import StateMessage from '../../../components/ui/StateMessage'
 import StatusBadge from '../../../components/ui/StatusBadge'
-import { useApiData } from '../../../hooks/useApiData'
 import type { Content } from '../../../types/content.types'
 import { formatFullDate } from '../../../utils/admin'
+import { useAdminData } from '../useAdminData'
 import AdminSection from './AdminSection'
 import SuccessMessage from './SuccessMessage'
 
@@ -23,7 +22,7 @@ const COLUMNS: Column<Content>[] = [
 
 export default function ContentsList() {
   const navigate = useNavigate()
-  const { data: contents, isLoading, error, reload } = useApiData(adminApi.getContents)
+  const { contents, isLoading, error, reload } = useAdminData()
 
   return (
     <AdminSection
@@ -39,8 +38,8 @@ export default function ContentsList() {
       <SuccessMessage />
       {isLoading && <StateMessage>Chargement des contenus…</StateMessage>}
       {!isLoading && error && <StateMessage action={<Button onClick={reload}>Réessayer</Button>}>{error}</StateMessage>}
-      {!isLoading && !error && contents?.length === 0 && <StateMessage>Aucun contenu pour le moment. Créez le premier !</StateMessage>}
-      {!isLoading && !error && contents && contents.length > 0 && (
+      {!isLoading && !error && contents.length === 0 && <StateMessage>Aucun contenu pour le moment. Créez le premier !</StateMessage>}
+      {!isLoading && !error && contents.length > 0 && (
         <DataTable caption="Liste des contenus" columns={COLUMNS} rows={contents} getRowKey={(c) => c.contentId} />
       )}
       <Notice>Un contenu en brouillon (DRAFT) n’est pas visible par les salariés tant qu’il n’est pas publié.</Notice>

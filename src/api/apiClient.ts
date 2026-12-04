@@ -1,6 +1,5 @@
-import { API_BASE_URL, USE_MOCKS } from '../constants/config'
+import { API_BASE_URL } from '../constants/config'
 import { ApiError } from './apiError'
-import { mockRequest } from './mock/mockServer'
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 
@@ -11,10 +10,6 @@ export function setAccessToken(token: string | null) {
 }
 
 export async function apiRequest<T>(method: HttpMethod, path: string, body?: unknown): Promise<T> {
-  if (USE_MOCKS) {
-    return mockRequest<T>(method, path, body)
-  }
-
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`
