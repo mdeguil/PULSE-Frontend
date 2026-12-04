@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { meApi } from '../api/meApi'
 import StateMessage from '../components/ui/StateMessage'
 import type { CurrentUser } from '../types/user.types'
@@ -35,9 +36,9 @@ export default function AdminRoute({ children }: AdminRouteProps) {
         {access.status === 'ready' && (
           <StateMessage
             action={
-              <a href="/" className="text-[15px] font-bold text-brand">
+              <Link to="/" className="text-[15px] font-bold text-brand">
                 Retour à mon espace
-              </a>
+              </Link>
             }
           >
             <strong className="text-[18px] text-ink">Accès refusé</strong>

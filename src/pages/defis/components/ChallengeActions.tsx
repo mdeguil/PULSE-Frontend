@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import Button from '../../../components/ui/Button'
 import HandwrittenNote from '../../../components/ui/HandwrittenNote'
 import type { ChallengeStatus } from '../../../types/challenge.types'
@@ -68,9 +69,9 @@ export default function ChallengeActions({ status, isJoined, onJoin, onLeave }: 
         >
           {feedback.text}
           {feedback.type === 'success' && isJoined && (
-            <a href="/objectifs" className="ml-1.5 underline">
+            <Link to="/objectifs" className="ml-1.5 underline">
               Voir mes objectifs
-            </a>
+            </Link>
           )}
         </p>
       ) : (
