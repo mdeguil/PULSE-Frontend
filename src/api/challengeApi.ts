@@ -1,8 +1,7 @@
-import type { Challenge, Participation } from '../types/challenge.types'
-import { apiClient } from './apiClient'
+import challengesData from '../data/challenges.json'
+import type { Challenge } from '../types/challenge.types'
+import { readJson } from './jsonData'
 
 export const challengeApi = {
-  getAll: () => apiClient.get<Challenge[]>('/challenges'),
-  join: (challengeId: string) => apiClient.post<Participation>(`/challenges/${challengeId}/join`),
-  leave: (challengeId: string) => apiClient.post<Participation>(`/challenges/${challengeId}/leave`),
+  getAll: () => readJson<Challenge[]>(challengesData),
 }

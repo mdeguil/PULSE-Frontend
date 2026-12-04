@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { useCurrentUser } from '../../hooks/useCurrentUser'
 import Logo from './Logo'
 import NavBar from './NavBar'
@@ -18,7 +19,18 @@ export default function MainLayout({ activeHref, children }: MainLayoutProps) {
         <header className="flex items-center justify-between pt-4">
           <Logo />
           <NavBar activeHref={activeHref} />
-          <div className="min-w-[110px] text-right">{user && <UserBadge displayName={user.displayName} />}</div>
+          <div className="flex min-w-[110px] justify-end">
+            {user && (
+              <Link
+                to="/profil"
+                aria-current={activeHref === '/profil' ? 'page' : undefined}
+                aria-label={`${user.displayName} : mon profil et mes préférences`}
+                className="transition-opacity hover:opacity-75"
+              >
+                <UserBadge displayName={user.displayName} />
+              </Link>
+            )}
+          </div>
         </header>
         <main className="pt-[58px]">{children}</main>
       </div>

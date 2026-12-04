@@ -1,6 +1,7 @@
+import preferencesData from '../data/preferences.json'
 import type { Preference } from '../types/preference.types'
-import { apiClient } from './apiClient'
+import { readJson } from './jsonData'
 
 export const preferenceApi = {
-  getMine: () => apiClient.get<Preference>('/me/preferences'),
+  getMine: () => readJson<Preference>(preferencesData),
 }

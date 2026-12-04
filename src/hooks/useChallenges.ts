@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useState } from 'react'
 import { challengeApi } from '../api/challengeApi'
-import { participationApi } from '../api/participationApi'
-import type { Challenge, Participation } from '../types/challenge.types'
+import type { Challenge } from '../types/challenge.types'
 import { getErrorMessage } from '../utils/errorMessages'
+import { useParticipations } from './useParticipations'
 
 export function useChallenges() {
+  const { participations, isLoading: participationsLoading, error: participationsError, join, leave } = useParticipations()
   const [challenges, setChallenges] = useState<Challenge[]>([])
-  const [participations, setParticipations] = useState<Participation[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   const fetchChallenges = useCallback(() => {
-    Promise.all([challengeApi.getAll(), participationApi.getMine()])
-      .then(([challengeList, participationList]) => {
-        setChallenges(challengeList)
-        setParticipations(participationList)
+    challengeApi
+      .getAll()
+      .then((list) => {
+        setChallenges(list)
         setError(null)
       })
       .catch((err) => setError(getErrorMessage(err)))
@@ -28,16 +28,25 @@ export function useChallenges() {
     fetchChallenges()
   }
 
-  const upsertParticipation = (participation: Participation) => {
-    setParticipations((list) => [
-      ...list.filter((p) => p.participationId !== participation.participationId),
-      participation,
-    ])
+  const findChallenge = (challengeId: string) => {
+    const challenge = challenges.find((c) => c.challengeId === challengeId)
+    if (!challenge) {
+      throw new Error(`Unknown challenge ${challengeId}`)
+    }
+    return challenge
   }
 
-  const join = async (challengeId: string) => upsertParticipation(await challengeApi.join(challengeId))
-
-  const leave = async (challengeId: string) => upsertParticipation(await challengeApi.leave(challengeId))
-
-  return { challenges, participations, isLoading, error, reload, join, leave }
+  return {
+    challenges,
+    participations,
+    isLoading: isLoading || participationsLoading,
+    error: error ?? participationsError,
+    reload,
+    join: async (challengeId: string) => {
+      join(findChallenge(challengeId))
+    },
+    leave: async (challengeId: string) => {
+      leave(challengeId)
+    },
+  }
 }

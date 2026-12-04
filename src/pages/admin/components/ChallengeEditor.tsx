@@ -1,23 +1,18 @@
 import { useNavigate, useParams } from 'react-router'
-import { adminApi } from '../../../api/adminApi'
 import StateMessage from '../../../components/ui/StateMessage'
-import { useApiData } from '../../../hooks/useApiData'
 import type { ChallengeInput } from '../../../types/admin.types'
+import { useAdminData } from '../useAdminData'
 import AdminSection from './AdminSection'
 import ChallengeForm from './ChallengeForm'
 
 export default function ChallengeEditor() {
   const { challengeId } = useParams()
   const navigate = useNavigate()
-  const { data: challenges, isLoading, error } = useApiData(adminApi.getChallenges)
-  const challenge = challenges?.find((c) => c.challengeId === challengeId)
+  const { challenges, isLoading, error, saveChallenge } = useAdminData()
+  const challenge = challenges.find((c) => c.challengeId === challengeId)
 
   const save = async (input: ChallengeInput) => {
-    if (challengeId) {
-      await adminApi.updateChallenge(challengeId, input)
-    } else {
-      await adminApi.createChallenge(input)
-    }
+    saveChallenge(input, challengeId)
     navigate('/admin/defis', { state: { message: challengeId ? 'Défi modifié.' : 'Défi créé.' } })
   }
 
