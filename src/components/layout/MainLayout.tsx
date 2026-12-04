@@ -18,7 +18,7 @@ export default function MainLayout({ activeHref, children }: MainLayoutProps) {
       <div className="mx-auto w-full max-w-[988px] px-5 pb-16">
         <header className="flex items-center justify-between pt-4">
           <Logo />
-          <NavBar activeHref={activeHref} />
+          <NavBar activeHref={activeHref} isAdmin={user?.role === 'FUNCTIONAL_ADMIN'} />
           <div className="flex min-w-[110px] justify-end">
             {user && (
               <Link
