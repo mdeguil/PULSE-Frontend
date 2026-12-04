@@ -1,5 +1,10 @@
-import AppRouter from './routes/AppRouter'
+import MainLayout from './components/layout/MainLayout'
+import DashboardPage from './pages/dashboard'
 
 export default function App() {
-  return <AppRouter />
+  return (
+    <MainLayout activeHref="/">
+      <DashboardPage />
+    </MainLayout>
+  )
 }

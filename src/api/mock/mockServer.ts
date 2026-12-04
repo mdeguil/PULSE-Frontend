@@ -1,3 +1,7 @@
+import meData from '../../mocks/me.json'
+import participationsData from '../../mocks/participations.json'
+import preferencesData from '../../mocks/preferences.json'
+import progressData from '../../mocks/progress.json'
 import adminData from '../../mocks/admin.json'
 import challengesData from '../../mocks/challenges.json'
 import contentsData from '../../mocks/contents.json'
@@ -27,6 +31,10 @@ const currentUser = (MOCK_ROLE === 'FUNCTIONAL_ADMIN' ? adminData : meData) as C
 type Handler = (params: string[], body: unknown) => unknown
 
 const routes: { method: HttpMethod; pattern: RegExp; handler: Handler }[] = [
+  { method: 'GET', pattern: /^\/me$/, handler: () => meData as CurrentUser },
+  { method: 'GET', pattern: /^\/me\/participations$/, handler: () => participations },
+  { method: 'GET', pattern: /^\/me\/progress$/, handler: () => progressData },
+  { method: 'GET', pattern: /^\/me\/preferences$/, handler: () => preferencesData },
   { method: 'GET', pattern: /^\/me$/, handler: () => currentUser },
   { method: 'GET', pattern: /^\/me\/participations$/, handler: () => participations },
   { method: 'GET', pattern: /^\/challenges$/, handler: () => challenges },
