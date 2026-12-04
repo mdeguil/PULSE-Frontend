@@ -1,7 +1,7 @@
 import HandwrittenNote from '../../../components/ui/HandwrittenNote'
 import HighlightedText from '../../../components/ui/HighlightedText'
 import { pluralize } from '../../../utils/dashboard'
-import WelcomeIllustration from './WelcomeIllustration'
+import PeopleIllustration from '../../../components/ui/PeopleIllustration'
 
 interface WelcomeBannerProps {
   firstName: string
@@ -38,7 +38,7 @@ export default function WelcomeBanner({ firstName, streakDays }: WelcomeBannerPr
           </div>
         )}
       </div>
-      <WelcomeIllustration />
+      <PeopleIllustration className="absolute right-0 bottom-0 h-[178px] w-[470px]" />
     </section>
   )
 }

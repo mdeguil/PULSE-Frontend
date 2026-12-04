@@ -1,21 +1,14 @@
-import meData from '../../mocks/me.json'
-import participationsData from '../../mocks/participations.json'
-import preferencesData from '../../mocks/preferences.json'
-import progressData from '../../mocks/progress.json'
 import adminData from '../../mocks/admin.json'
 import challengesData from '../../mocks/challenges.json'
 import contentsData from '../../mocks/contents.json'
 import meData from '../../mocks/me.json'
 import participationsData from '../../mocks/participations.json'
-import type { Participation, ObjectiveDraft } from '../../types/challenge.types'
-import type { Challenge } from '../../types/challenge.types'
-import type { CurrentUser } from '../../types/user.types'
-import type { ChallengeInput } from '../../types/admin.types'
-import type { Content, ContentInput } from '../../types/content.types'
+import preferencesData from '../../mocks/preferences.json'
+import progressData from '../../mocks/progress.json'
 import { MOCK_ROLE } from '../../constants/config'
-import meData from '../../mocks/me.json'
-import participationsData from '../../mocks/participations.json'
-import type { Participation, ObjectiveDraft } from '../../types/challenge.types'
+import type { ChallengeInput } from '../../types/admin.types'
+import type { Challenge, ObjectiveDraft, Participation } from '../../types/challenge.types'
+import type { Content, ContentInput } from '../../types/content.types'
 import type { CurrentUser } from '../../types/user.types'
 import { ApiError } from '../apiError'
 import type { HttpMethod } from '../apiClient'
@@ -31,12 +24,10 @@ const currentUser = (MOCK_ROLE === 'FUNCTIONAL_ADMIN' ? adminData : meData) as C
 type Handler = (params: string[], body: unknown) => unknown
 
 const routes: { method: HttpMethod; pattern: RegExp; handler: Handler }[] = [
-  { method: 'GET', pattern: /^\/me$/, handler: () => meData as CurrentUser },
+  { method: 'GET', pattern: /^\/me$/, handler: () => currentUser },
   { method: 'GET', pattern: /^\/me\/participations$/, handler: () => participations },
   { method: 'GET', pattern: /^\/me\/progress$/, handler: () => progressData },
   { method: 'GET', pattern: /^\/me\/preferences$/, handler: () => preferencesData },
-  { method: 'GET', pattern: /^\/me$/, handler: () => currentUser },
-  { method: 'GET', pattern: /^\/me\/participations$/, handler: () => participations },
   { method: 'GET', pattern: /^\/challenges$/, handler: () => challenges },
   { method: 'GET', pattern: /^\/admin\/challenges$/, handler: () => asAdmin(() => challenges) },
   { method: 'POST', pattern: /^\/admin\/challenges$/, handler: (_, body) => asAdmin(() => createChallenge(body as ChallengeInput)) },
