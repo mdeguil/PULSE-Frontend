@@ -1,0 +1,26 @@
+const NAV_ITEMS = [
+  { label: 'Mon espace', href: '/' },
+  { label: 'Objectifs', href: '/objectifs' },
+  { label: 'Défis', href: '/defis' },
+  { label: 'Progression', href: '/progression' },
+]
+
+export default function NavBar({ activeHref }: { activeHref: string }) {
+  return (
+    <nav className="flex bg-white p-[5px] shadow-card" aria-label="Navigation principale">
+      {NAV_ITEMS.map(({ label, href }) => {
+        const isActive = href === activeHref
+        return (
+          <a
+            key={href}
+            href={href}
+            aria-current={isActive ? 'page' : undefined}
+            className={`px-[17px] py-1.5 text-[15px] font-medium transition-colors ${isActive ? 'bg-brand text-white' : 'text-ink-soft hover:text-brand'}`}
+          >
+            {label}
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
