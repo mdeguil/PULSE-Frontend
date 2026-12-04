@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 const NAV_ITEMS = [
   { label: 'Mon espace', href: '/' },
   { label: 'Objectifs', href: '/objectifs' },
@@ -11,14 +13,14 @@ export default function NavBar({ activeHref }: { activeHref: string }) {
       {NAV_ITEMS.map(({ label, href }) => {
         const isActive = href === activeHref
         return (
-          <a
+          <Link
             key={href}
-            href={href}
+            to={href}
             aria-current={isActive ? 'page' : undefined}
             className={`px-[17px] py-1.5 text-[15px] font-medium transition-colors ${isActive ? 'bg-brand text-white' : 'text-ink-soft hover:text-brand'}`}
           >
             {label}
-          </a>
+          </Link>
         )
       })}
     </nav>
