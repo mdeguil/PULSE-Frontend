@@ -4,6 +4,8 @@ import ChallengeEditor from '../pages/admin/components/ChallengeEditor'
 import ChallengesList from '../pages/admin/components/ChallengesList'
 import ContentEditor from '../pages/admin/components/ContentEditor'
 import ContentsList from '../pages/admin/components/ContentsList'
+import MainLayout from '../components/layout/MainLayout'
+import DefisPage from '../pages/defis'
 
 export default function AppRouter() {
   return (
