@@ -6,10 +6,12 @@ import ChallengeEditor from '../pages/admin/components/ChallengeEditor'
 import ChallengesList from '../pages/admin/components/ChallengesList'
 import ContentEditor from '../pages/admin/components/ContentEditor'
 import ContentsList from '../pages/admin/components/ContentsList'
-import ComingSoonPage from '../pages/coming-soon'
+import LoginPage from '../pages/auth'
 import DashboardPage from '../pages/dashboard'
 import DefisPage from '../pages/defis'
 import ObjectifsPage from '../pages/objectifs'
+import ProfilPage from '../pages/profil'
+import ProgressionPage from '../pages/progression'
 
 function UserPage({ activeHref, children }: { activeHref: string; children: ReactNode }) {
   return <MainLayout activeHref={activeHref}>{children}</MainLayout>
@@ -19,17 +21,12 @@ export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/" element={<UserPage activeHref="/"><DashboardPage /></UserPage>} />
         <Route path="/objectifs" element={<UserPage activeHref="/objectifs"><ObjectifsPage /></UserPage>} />
         <Route path="/defis/:challengeId?" element={<UserPage activeHref="/defis"><DefisPage /></UserPage>} />
-        <Route
-          path="/progression"
-          element={<UserPage activeHref="/progression"><ComingSoonPage title="Ma" highlight="progression" /></UserPage>}
-        />
-        <Route
-          path="/profil"
-          element={<UserPage activeHref="/profil"><ComingSoonPage title="Mes" highlight="préférences" /></UserPage>}
-        />
+        <Route path="/progression" element={<UserPage activeHref="/progression"><ProgressionPage /></UserPage>} />
+        <Route path="/profil" element={<UserPage activeHref="/profil"><ProfilPage /></UserPage>} />
         <Route path="/admin" element={<AdminPage />}>
           <Route index element={<Navigate to="defis" replace />} />
           <Route path="defis" element={<ChallengesList />} />

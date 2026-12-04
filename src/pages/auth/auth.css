@@ -1,0 +1,15 @@
+.welcome-tagline {
+  display: inline-block;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+}
+
+.privacy-card {
+  transform: rotate(-0.6deg);
+}
+
+.login-greeting {
+  display: inline-block;
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+}
