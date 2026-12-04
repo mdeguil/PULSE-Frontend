@@ -1,0 +1,32 @@
+[
+  {
+    "contentId": "cnt-001",
+    "title": "Bouger un peu chaque jour",
+    "type": "ARTICLE",
+    "category": "ACTIVITE",
+    "status": "PUBLISHED",
+    "publishedAt": "2026-01-12T09:00:00Z",
+    "updatedAt": "2026-01-12T09:00:00Z",
+    "authorId": "usr-20001"
+  },
+  {
+    "contentId": "cnt-002",
+    "title": "Les bases d'un sommeil réparateur",
+    "type": "FICHE",
+    "category": "SOMMEIL",
+    "status": "PUBLISHED",
+    "publishedAt": "2026-01-20T09:00:00Z",
+    "updatedAt": "2026-02-02T14:30:00Z",
+    "authorId": "usr-20001"
+  },
+  {
+    "contentId": "cnt-003",
+    "title": "Trois respirations avant une réunion",
+    "type": "CONSEIL",
+    "category": "STRESS",
+    "status": "DRAFT",
+    "publishedAt": null,
+    "updatedAt": "2026-02-10T11:15:00Z",
+    "authorId": "usr-20001"
+  }
+]

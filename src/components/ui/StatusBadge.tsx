@@ -1,6 +1,7 @@
 import type { ChallengeStatus, ParticipationStatus } from '../../types/challenge.types'
+import type { ContentStatus } from '../../types/content.types'
 
-type Status = ChallengeStatus | ParticipationStatus
+type Status = ChallengeStatus | ParticipationStatus | ContentStatus
 
 const STATUS_STYLES: Record<Status, string> = {
   OPEN: 'bg-surface text-brand',
@@ -9,6 +10,8 @@ const STATUS_STYLES: Record<Status, string> = {
   CLOSED: 'bg-muted-surface text-ink-muted',
   LEFT: 'bg-muted-surface text-ink-muted',
   COMPLETED: 'bg-muted-surface text-ink-muted',
+  PUBLISHED: 'bg-surface text-brand',
+  DRAFT: 'bg-muted-surface text-ink-muted',
 }
 
 interface StatusBadgeProps {

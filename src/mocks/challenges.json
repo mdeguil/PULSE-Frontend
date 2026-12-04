@@ -31,5 +31,16 @@
     "targetValue": 5,
     "unit": "min/jour",
     "status": "CLOSED"
+  },
+  {
+    "challengeId": "chl-007",
+    "title": "5 fruits et légumes",
+    "category": "NUTRITION",
+    "description": "Manger 5 portions de fruits et légumes par jour pendant deux semaines.",
+    "startDate": "2026-02-15",
+    "endDate": "2026-02-28",
+    "targetValue": 5,
+    "unit": "portions/jour",
+    "status": "OPEN"
   }
 ]
