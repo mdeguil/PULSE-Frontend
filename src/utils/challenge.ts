@@ -1,11 +1,10 @@
-import type { Challenge, Participation } from '../types/challenge.types'
 import { formatNumber } from './helpers'
 
 const dayFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric' })
 const fullFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 function parseDate(isoDate: string): Date {
-  const [year, month, day] = isoDate.split('-').map(Number)
+  const [year, month, day] = isoDate.slice(0, 10).split('-').map(Number)
   return new Date(year, month - 1, day)
 }
 
@@ -20,10 +19,6 @@ export function formatPeriod(startDate: string, endDate: string): { start: strin
   }
 }
 
-export function formatTarget(challenge: Challenge): string {
-  return `${formatNumber(challenge.targetValue)} ${challenge.unit.replace('/', ' / ')}`
-}
-
-export function findActiveParticipation(participations: Participation[], challengeId: string) {
-  return participations.find((p) => p.challenge.challengeId === challengeId && p.status === 'ACTIVE')
+export function formatTarget({ targetValue, unit }: { targetValue: number; unit: string }): string {
+  return `${formatNumber(targetValue)} ${unit.replace('/', ' / ')}`
 }

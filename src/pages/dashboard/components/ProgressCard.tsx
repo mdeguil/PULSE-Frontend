@@ -1,14 +1,13 @@
 import ArrowLink from '../../../components/ui/ArrowLink'
-import type { DayStatus } from '../../../types/progress.types'
 import { pluralize } from '../../../utils/dashboard'
 import WeekTracker from './WeekTracker'
 
 interface ProgressCardProps {
   streakDays: number
-  weekActivity: DayStatus[]
+  activeDays: number
 }
 
-export default function ProgressCard({ streakDays, weekActivity }: ProgressCardProps) {
+export default function ProgressCard({ streakDays, activeDays }: ProgressCardProps) {
   return (
     <article className="flex flex-col bg-success px-[27px] pt-[30px] pb-[27px] text-white shadow-card">
       <h2 className="text-[13px] font-semibold text-surface">Progression</h2>
@@ -16,7 +15,7 @@ export default function ProgressCard({ streakDays, weekActivity }: ProgressCardP
         {streakDays > 0 ? `${pluralize(streakDays, 'jour', 'jours')} de suivi` : 'Aucun suivi pour l’instant'}
       </p>
       <div className="mt-3.5">
-        <WeekTracker days={weekActivity} />
+        <WeekTracker activeDays={activeDays} />
       </div>
       <ArrowLink href="/progression" className="mt-auto pt-5 text-white">
         Voir ma progression

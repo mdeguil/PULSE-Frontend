@@ -5,30 +5,47 @@ import SelectInput from '../../../components/ui/SelectInput'
 import { CATEGORIES } from '../../../constants/challenges'
 import type { Category } from '../../../types/challenge.types'
 import type { Preference, PreferredTime, ReminderFrequency } from '../../../types/preference.types'
+import { getErrorMessage } from '../../../utils/errorMessages'
 import Toggle from './Toggle'
 
 const REMINDER_FREQUENCIES: ReminderFrequency[] = ['QUOTIDIEN', 'HEBDOMADAIRE', 'AUCUN']
 
 const PREFERRED_TIMES: PreferredTime[] = ['MATIN', 'MIDI', 'SOIR']
 
+const EMPTY_PREFERENCE: Preference = {
+  priorityTheme: CATEGORIES[0],
+  notifications: true,
+  reminderFrequency: REMINDER_FREQUENCIES[0],
+  preferredTime: PREFERRED_TIMES[0],
+  challengeParticipation: true,
+}
+
 interface PreferenceFormProps {
-  preference: Preference
-  onSave: (preference: Preference) => void
+  preference: Preference | null
+  onSave: (preference: Preference) => Promise<void>
 }
 
 export default function PreferenceForm({ preference, onSave }: PreferenceFormProps) {
-  const [form, setForm] = useState<Preference>(preference)
-  const [isSaved, setIsSaved] = useState(false)
+  const [form, setForm] = useState<Preference>(preference ?? EMPTY_PREFERENCE)
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [isSaving, setIsSaving] = useState(false)
 
   const update = <K extends keyof Preference>(field: K, value: Preference[K]) => {
     setForm((current) => ({ ...current, [field]: value }))
-    setIsSaved(false)
+    setFeedback(null)
   }
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    onSave(form)
-    setIsSaved(true)
+    setIsSaving(true)
+    try {
+      await onSave(form)
+      setFeedback({ type: 'success', text: 'Modifications prises en compte.' })
+    } catch (error) {
+      setFeedback({ type: 'error', text: getErrorMessage(error) })
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   return (
@@ -72,14 +89,17 @@ export default function PreferenceForm({ preference, onSave }: PreferenceFormPro
         />
       </div>
 
-      {isSaved && (
-        <p role="status" className="-mb-2 text-[13px] font-medium text-success">
-          Modifications prises en compte.
+      {feedback && (
+        <p
+          role={feedback.type === 'error' ? 'alert' : 'status'}
+          className={`-mb-2 text-[13px] font-medium ${feedback.type === 'error' ? 'text-brand' : 'text-success'}`}
+        >
+          {feedback.text}
         </p>
       )}
 
-      <Button type="submit" fullWidth>
-        Enregistrer les modifications
+      <Button type="submit" fullWidth disabled={isSaving}>
+        {isSaving ? 'Enregistrement…' : 'Enregistrer les modifications'}
       </Button>
     </form>
   )

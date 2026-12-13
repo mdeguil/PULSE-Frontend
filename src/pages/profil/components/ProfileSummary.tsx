@@ -4,6 +4,8 @@ import IconBox from '../../../components/ui/IconBox'
 import type { Preference } from '../../../types/preference.types'
 import { getInitials } from '../../../utils/helpers'
 
+const NOT_DEFINED = 'à définir'
+
 function SummaryRow({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
     <li className="flex items-center gap-3 border-t border-line py-4">
@@ -18,12 +20,15 @@ function SummaryRow({ icon, label, value }: { icon: ReactNode; label: string; va
 
 interface ProfileSummaryProps {
   displayName: string
-  preference: Preference
+  preference: Preference | null
 }
 
 export default function ProfileSummary({ displayName, preference }: ProfileSummaryProps) {
-  const reminder =
-    preference.reminderFrequency === 'AUCUN' ? 'AUCUN' : `${preference.reminderFrequency} · ${preference.preferredTime}`
+  const reminder = !preference
+    ? NOT_DEFINED
+    : preference.reminderFrequency === 'AUCUN'
+      ? 'AUCUN'
+      : `${preference.reminderFrequency} · ${preference.preferredTime}`
 
   return (
     <aside className="bg-surface px-[27px] pt-[27px] pb-5" aria-labelledby="profile-summary-title">
@@ -43,7 +48,7 @@ export default function ProfileSummary({ displayName, preference }: ProfileSumma
       <ul>
         <SummaryRow
           label="Thème prioritaire"
-          value={preference.priorityTheme}
+          value={preference?.priorityTheme ?? NOT_DEFINED}
           icon={
             <>
               <circle cx="12" cy="12" r="8" />
@@ -54,7 +59,7 @@ export default function ProfileSummary({ displayName, preference }: ProfileSumma
         />
         <SummaryRow
           label="Notifications"
-          value={preference.notifications ? 'activées' : 'désactivées'}
+          value={preference ? (preference.notifications ? 'activées' : 'désactivées') : NOT_DEFINED}
           icon={<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20.5a2 2 0 0 0 4 0" />}
         />
         <SummaryRow
@@ -69,7 +74,7 @@ export default function ProfileSummary({ displayName, preference }: ProfileSumma
         />
         <SummaryRow
           label="Participation aux défis"
-          value={preference.challengeParticipation ? 'oui' : 'non'}
+          value={preference ? (preference.challengeParticipation ? 'oui' : 'non') : NOT_DEFINED}
           icon={<path d="M6 21V4M6 4h11l-2 4 2 4H6" />}
         />
       </ul>

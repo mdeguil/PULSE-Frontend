@@ -1,52 +1,51 @@
-import { useCallback, useEffect, useState } from 'react'
 import { challengeApi } from '../api/challengeApi'
+import { goalApi } from '../api/goalApi'
 import type { Challenge } from '../types/challenge.types'
-import { getErrorMessage } from '../utils/errorMessages'
-import { useParticipations } from './useParticipations'
+import { useApiData } from './useApiData'
+
+async function createChallengeGoal(challenge: Challenge) {
+  const goals = await goalApi.getMine()
+  const exists = goals.some(
+    (goal) => goal.status === 'ACTIVE' && goal.label === challenge.title && goal.category === challenge.category,
+  )
+  if (exists) {
+    return
+  }
+  await goalApi.create({
+    label: challenge.title,
+    category: challenge.category,
+    targetValue: challenge.targetValue,
+    unit: challenge.unit,
+    startDate: challenge.startDate,
+    endDate: challenge.endDate,
+  })
+}
 
 export function useChallenges() {
-  const { participations, isLoading: participationsLoading, error: participationsError, join, leave } = useParticipations()
-  const [challenges, setChallenges] = useState<Challenge[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { data, setData, isLoading, error, reload } = useApiData(challengeApi.getAll)
+  const challenges = data ?? []
 
-  const fetchChallenges = useCallback(() => {
-    challengeApi
-      .getAll()
-      .then((list) => {
-        setChallenges(list)
-        setError(null)
-      })
-      .catch((err) => setError(getErrorMessage(err)))
-      .finally(() => setIsLoading(false))
-  }, [])
-
-  useEffect(fetchChallenges, [fetchChallenges])
-
-  const reload = () => {
-    setIsLoading(true)
-    fetchChallenges()
-  }
-
-  const findChallenge = (challengeId: string) => {
-    const challenge = challenges.find((c) => c.challengeId === challengeId)
-    if (!challenge) {
-      throw new Error(`Unknown challenge ${challengeId}`)
-    }
-    return challenge
+  const refresh = async (challengeId: string) => {
+    const updated = await challengeApi.get(challengeId)
+    setData((list) => (list ?? []).map((c) => (c.challengeId === challengeId ? updated : c)))
   }
 
   return {
     challenges,
-    participations,
-    isLoading: isLoading || participationsLoading,
-    error: error ?? participationsError,
+    isLoading,
+    error,
     reload,
     join: async (challengeId: string) => {
-      join(findChallenge(challengeId))
+      const challenge = challenges.find((c) => c.challengeId === challengeId)
+      await challengeApi.join(challengeId)
+      if (challenge) {
+        await createChallengeGoal(challenge)
+      }
+      await refresh(challengeId)
     },
     leave: async (challengeId: string) => {
-      leave(challengeId)
+      await challengeApi.leave(challengeId)
+      await refresh(challengeId)
     },
   }
 }

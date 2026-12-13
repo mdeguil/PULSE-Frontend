@@ -1,67 +1,45 @@
-import { useCallback, useEffect, useState } from 'react'
 import { adminApi } from '../api/adminApi'
 import type { ChallengeInput } from '../types/admin.types'
-import type { Challenge } from '../types/challenge.types'
-import type { Content, ContentInput } from '../types/content.types'
-import { getErrorMessage } from '../utils/errorMessages'
-import { nextId } from '../utils/ids'
+import type { ContentInput } from '../types/content.types'
+import { useApiData } from './useApiData'
 
-export function useAdminStore(authorId: string) {
-  const [challenges, setChallenges] = useState<Challenge[]>([])
-  const [contents, setContents] = useState<Content[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+const fetchAdminData = () =>
+  Promise.all([adminApi.getChallenges(), adminApi.getContents()]).then(([challenges, contents]) => ({ challenges, contents }))
 
-  const fetchData = useCallback(() => {
-    Promise.all([adminApi.getChallenges(), adminApi.getContents()])
-      .then(([challengeList, contentList]) => {
-        setChallenges(challengeList)
-        setContents(contentList)
-        setError(null)
-      })
-      .catch((err) => setError(getErrorMessage(err)))
-      .finally(() => setIsLoading(false))
-  }, [])
+export function useAdminStore() {
+  const { data, setData, isLoading, error, reload } = useApiData(fetchAdminData)
 
-  useEffect(fetchData, [fetchData])
-
-  const reload = () => {
-    setIsLoading(true)
-    fetchData()
+  const saveChallenge = async (input: ChallengeInput, challengeId?: string) => {
+    const saved = challengeId ? await adminApi.updateChallenge(challengeId, input) : await adminApi.createChallenge(input)
+    setData((current) => {
+      const challenges = current?.challenges ?? []
+      return {
+        contents: current?.contents ?? [],
+        challenges: challengeId ? challenges.map((c) => (c.challengeId === challengeId ? saved : c)) : [...challenges, saved],
+      }
+    })
   }
 
-  const saveChallenge = (input: ChallengeInput, challengeId?: string) => {
-    if (challengeId) {
-      setChallenges((list) => list.map((c) => (c.challengeId === challengeId ? { ...c, ...input } : c)))
-      return
-    }
-    const challenge: Challenge = { ...input, challengeId: nextId('chl', challenges.map((c) => c.challengeId)) }
-    setChallenges((list) => [...list, challenge])
+  const saveContent = async (input: ContentInput, contentId?: string) => {
+    const saved = contentId ? await adminApi.updateContent(contentId, input) : await adminApi.createContent(input)
+    setData((current) => {
+      const contents = current?.contents ?? []
+      return {
+        challenges: current?.challenges ?? [],
+        contents: contentId ? contents.map((c) => (c.contentId === contentId ? saved : c)) : [...contents, saved],
+      }
+    })
   }
 
-  const saveContent = (input: ContentInput, contentId?: string) => {
-    const now = new Date().toISOString()
-    if (contentId) {
-      setContents((list) =>
-        list.map((c) =>
-          c.contentId === contentId
-            ? { ...c, ...input, publishedAt: input.status === 'PUBLISHED' ? (c.publishedAt ?? now) : null, updatedAt: now }
-            : c,
-        ),
-      )
-      return
-    }
-    const content: Content = {
-      ...input,
-      contentId: nextId('cnt', contents.map((c) => c.contentId)),
-      publishedAt: input.status === 'PUBLISHED' ? now : null,
-      updatedAt: now,
-      authorId,
-    }
-    setContents((list) => [...list, content])
+  return {
+    challenges: data?.challenges ?? [],
+    contents: data?.contents ?? [],
+    isLoading,
+    error,
+    reload,
+    saveChallenge,
+    saveContent,
   }
-
-  return { challenges, contents, isLoading, error, reload, saveChallenge, saveContent }
 }
 
 export type AdminStore = ReturnType<typeof useAdminStore>

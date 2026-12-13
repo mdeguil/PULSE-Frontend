@@ -1,18 +1,23 @@
 import { API_BASE_URL } from '../constants/config'
 import { ApiError } from './apiError'
+import { tokenStorage } from './tokenStorage'
 
-export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
+type HttpMethod = 'GET' | 'POST' | 'PUT'
 
-let accessToken: string | null = null
+let unauthorizedHandler: (() => void) | null = null
 
-export function setAccessToken(token: string | null) {
-  accessToken = token
+export function setUnauthorizedHandler(handler: (() => void) | null) {
+  unauthorizedHandler = handler
 }
 
-export async function apiRequest<T>(method: HttpMethod, path: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (accessToken) {
-    headers.Authorization = `Bearer ${accessToken}`
+async function request<T>(method: HttpMethod, path: string, body?: unknown): Promise<T> {
+  const token = tokenStorage.get()
+  const headers: Record<string, string> = {}
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json'
+  }
+  if (token) {
+    headers.Authorization = `Bearer ${token}`
   }
 
   let response: Response
@@ -28,6 +33,10 @@ export async function apiRequest<T>(method: HttpMethod, path: string, body?: unk
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}))
+    if (response.status === 401 && token) {
+      tokenStorage.clear()
+      unauthorizedHandler?.()
+    }
     throw new ApiError(response.status, error.code ?? 'INTERNAL_ERROR')
   }
 
@@ -38,7 +47,7 @@ export async function apiRequest<T>(method: HttpMethod, path: string, body?: unk
 }
 
 export const apiClient = {
-  get: <T>(path: string) => apiRequest<T>('GET', path),
-  post: <T>(path: string, body?: unknown) => apiRequest<T>('POST', path, body),
-  put: <T>(path: string, body?: unknown) => apiRequest<T>('PUT', path, body),
+  get: <T>(path: string) => request<T>('GET', path),
+  post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
+  put: <T>(path: string, body?: unknown) => request<T>('PUT', path, body),
 }

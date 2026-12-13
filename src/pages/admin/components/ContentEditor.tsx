@@ -12,7 +12,7 @@ export default function ContentEditor() {
   const content = contents.find((c) => c.contentId === contentId)
 
   const save = async (input: ContentInput) => {
-    saveContent(input, contentId)
+    await saveContent(input, contentId)
     navigate('/admin/contenus', { state: { message: contentId ? 'Contenu modifié.' : 'Contenu créé.' } })
   }
 

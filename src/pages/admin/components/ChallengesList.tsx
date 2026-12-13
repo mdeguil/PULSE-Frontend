@@ -5,13 +5,13 @@ import LinkButton from '../../../components/ui/LinkButton'
 import Notice from '../../../components/ui/Notice'
 import StateMessage from '../../../components/ui/StateMessage'
 import StatusBadge from '../../../components/ui/StatusBadge'
-import type { Challenge } from '../../../types/challenge.types'
+import type { AdminChallenge } from '../../../types/admin.types'
 import { formatShortDate } from '../../../utils/admin'
 import { useAdminData } from '../useAdminData'
 import AdminSection from './AdminSection'
 import SuccessMessage from './SuccessMessage'
 
-const COLUMNS: Column<Challenge>[] = [
+const COLUMNS: Column<AdminChallenge>[] = [
   { header: 'Titre', width: '31%', render: (c) => <span className="text-[15px] font-bold text-ink">{c.title}</span> },
   { header: 'Catégorie', width: '15.5%', render: (c) => c.category },
   { header: 'Statut', width: '18.5%', render: (c) => <StatusBadge status={c.status} /> },

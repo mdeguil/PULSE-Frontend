@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { useCurrentUser } from '../../hooks/useCurrentUser'
+import { useAuth } from '../../hooks/useAuth'
 import Logo from './Logo'
+import LogoutButton from './LogoutButton'
 import NavBar from './NavBar'
 import UserBadge from './UserBadge'
 
@@ -11,15 +12,15 @@ interface MainLayoutProps {
 }
 
 export default function MainLayout({ activeHref, children }: MainLayoutProps) {
-  const user = useCurrentUser()
+  const { user } = useAuth()
 
   return (
     <div className="min-h-svh bg-page font-sans text-ink">
       <div className="mx-auto w-full max-w-[988px] px-5 pb-16">
         <header className="flex items-center justify-between pt-4">
           <Logo />
-          <NavBar activeHref={activeHref} isAdmin={user?.role === 'FUNCTIONAL_ADMIN'} />
-          <div className="flex min-w-[110px] justify-end">
+          <NavBar activeHref={activeHref} />
+          <div className="flex min-w-[110px] items-center justify-end gap-4">
             {user && (
               <Link
                 to="/profil"
@@ -30,6 +31,7 @@ export default function MainLayout({ activeHref, children }: MainLayoutProps) {
                 <UserBadge displayName={user.displayName} />
               </Link>
             )}
+            <LogoutButton />
           </div>
         </header>
         <main className="pt-[58px]">{children}</main>

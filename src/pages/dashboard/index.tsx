@@ -1,8 +1,8 @@
 import Button from '../../components/ui/Button'
 import StateMessage from '../../components/ui/StateMessage'
-import { useCurrentUser } from '../../hooks/useCurrentUser'
+import { useAuth } from '../../hooks/useAuth'
 import { useDashboard } from '../../hooks/useDashboard'
-import { countActiveObjectives, getFirstName, getMetricValue, pluralize } from '../../utils/dashboard'
+import { countActive, getFirstName, getMetricValue, pluralize } from '../../utils/dashboard'
 import PreferencesStrip from './components/PreferencesStrip'
 import ProgressCard from './components/ProgressCard'
 import StatCard from './components/StatCard'
@@ -10,12 +10,13 @@ import WelcomeBanner from './components/WelcomeBanner'
 import './dashboard.css'
 
 export default function DashboardPage() {
-  const user = useCurrentUser()
+  const { user } = useAuth()
   const { data, isLoading, error, reload } = useDashboard()
 
   const streakDays = data ? getMetricValue(data.progress, 'STREAK_DAYS') : null
-  const activeChallenges = data ? getMetricValue(data.progress, 'CHALLENGES_ACTIVE') : 0
-  const activeObjectives = data ? countActiveObjectives(data.participations) : 0
+  const activeDays = data ? (getMetricValue(data.progress, 'WEEKLY_ACTIVE_DAYS') ?? 0) : 0
+  const activeObjectives = data ? countActive(data.progress.goals) : 0
+  const activeChallenges = data ? countActive(data.progress.participations) : 0
 
   return (
     <div className="-mt-5 flex flex-col gap-[18px]">
@@ -24,10 +25,10 @@ export default function DashboardPage() {
       {isLoading && <StateMessage>Chargement de votre espace…</StateMessage>}
       {!isLoading && error && <StateMessage action={<Button onClick={reload}>Réessayer</Button>}>{error}</StateMessage>}
 
-      {data && (
+      {!isLoading && !error && data && (
         <>
           <div className="mt-0.5 grid grid-cols-1 gap-[17px] md:grid-cols-[460fr_247fr_247fr]">
-            <ProgressCard streakDays={streakDays ?? 0} weekActivity={data.progress.weekActivity} />
+            <ProgressCard streakDays={streakDays ?? 0} activeDays={activeDays} />
             <StatCard
               label="Objectifs"
               value={activeObjectives > 0 ? pluralize(activeObjectives, 'actif', 'actifs') : 'Aucun objectif actif'}
@@ -55,7 +56,7 @@ export default function DashboardPage() {
               icon={<path d="M6 21V4M6 4h11l-2 4 2 4H6" />}
             />
           </div>
-          <PreferencesStrip preference={data.preference} />
+          {data.preference && <PreferencesStrip preference={data.preference} />}
         </>
       )}
     </div>

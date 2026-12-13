@@ -3,7 +3,6 @@ import Button from '../../components/ui/Button'
 import PageHeader from '../../components/ui/PageHeader'
 import StateMessage from '../../components/ui/StateMessage'
 import { useChallenges } from '../../hooks/useChallenges'
-import { findActiveParticipation } from '../../utils/challenge'
 import ChallengeDetail from './components/ChallengeDetail'
 import ChallengeListItem from './components/ChallengeListItem'
 import './defis.css'
@@ -11,7 +10,7 @@ import './defis.css'
 export default function DefisPage() {
   const { challengeId } = useParams()
   const navigate = useNavigate()
-  const { challenges, participations, isLoading, error, reload, join, leave } = useChallenges()
+  const { challenges, isLoading, error, reload, join, leave } = useChallenges()
 
   const selected = challenges.find((c) => c.challengeId === challengeId)
 
@@ -47,7 +46,7 @@ export default function DefisPage() {
                 <ChallengeDetail
                   key={selected.challengeId}
                   challenge={selected}
-                  isJoined={Boolean(findActiveParticipation(participations, selected.challengeId))}
+                  isJoined={selected.joined}
                   onJoin={() => join(selected.challengeId)}
                   onLeave={() => leave(selected.challengeId)}
                 />
