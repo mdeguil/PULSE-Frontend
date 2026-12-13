@@ -12,7 +12,7 @@ export default function ChallengeEditor() {
   const challenge = challenges.find((c) => c.challengeId === challengeId)
 
   const save = async (input: ChallengeInput) => {
-    saveChallenge(input, challengeId)
+    await saveChallenge(input, challengeId)
     navigate('/admin/defis', { state: { message: challengeId ? 'Défi modifié.' : 'Défi créé.' } })
   }
 

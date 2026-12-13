@@ -1,12 +1,14 @@
 import type { ChallengeStatus, ParticipationStatus } from '../../types/challenge.types'
 import type { ContentStatus } from '../../types/content.types'
+import type { GoalStatus } from '../../types/goal.types'
 
-type Status = ChallengeStatus | ParticipationStatus | ContentStatus
+type Status = ChallengeStatus | ParticipationStatus | ContentStatus | GoalStatus
 
 const STATUS_STYLES: Record<Status, string> = {
   OPEN: 'bg-surface text-brand',
   ACTIVE: 'bg-surface text-brand',
   UPCOMING: 'border border-brand bg-white text-ink',
+  SUSPENDED: 'border border-brand bg-white text-ink',
   CLOSED: 'bg-muted-surface text-ink-muted',
   LEFT: 'bg-muted-surface text-ink-muted',
   COMPLETED: 'bg-muted-surface text-ink-muted',

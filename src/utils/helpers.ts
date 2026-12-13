@@ -1,4 +1,4 @@
-import type { ChallengeStatus, Participation, ParticipationStatus } from '../types/challenge.types'
+import type { Goal } from '../types/goal.types'
 
 const HIDDEN_VALUE_UNITS = ['pas']
 
@@ -10,18 +10,18 @@ export function getBaseUnit(unit: string): string {
   return unit.split('/')[0].trim()
 }
 
-export function getProgressRatio({ progressValue, challenge }: Participation): number {
-  return Math.min(progressValue / challenge.targetValue, 1)
+export function getProgressRatio({ currentValue, targetValue }: Goal): number {
+  return Math.min(currentValue / targetValue, 1)
 }
 
-export function isGoalReached(participation: Participation): boolean {
-  return participation.progressValue >= participation.challenge.targetValue
+export function isGoalReached(goal: Goal): boolean {
+  return goal.currentValue >= goal.targetValue
 }
 
-export function formatProgressValue({ progressValue, challenge }: Participation): string {
-  const unit = getBaseUnit(challenge.unit)
-  const suffix = HIDDEN_VALUE_UNITS.includes(unit) ? '' : ` ${unit}`
-  return `${formatNumber(progressValue)} / ${formatNumber(challenge.targetValue)}${suffix}`
+export function formatProgressValue({ currentValue, targetValue, unit }: Goal): string {
+  const baseUnit = getBaseUnit(unit)
+  const suffix = HIDDEN_VALUE_UNITS.includes(baseUnit) ? '' : ` ${baseUnit}`
+  return `${formatNumber(currentValue)} / ${formatNumber(targetValue)}${suffix}`
 }
 
 function formatRemaining(remaining: number, unit: string): string {
@@ -30,17 +30,12 @@ function formatRemaining(remaining: number, unit: string): string {
   return `${formatNumber(remaining)} ${unit}`
 }
 
-export function getProgressHint(participation: Participation): string {
-  const { challenge, progressValue } = participation
-  const remaining = formatRemaining(challenge.targetValue - progressValue, getBaseUnit(challenge.unit))
+export function getProgressHint(goal: Goal): string {
+  const remaining = formatRemaining(goal.targetValue - goal.currentValue, getBaseUnit(goal.unit))
 
-  if (challenge.category === 'SOMMEIL') return `Plus que ${remaining} de sommeil`
-  if (getProgressRatio(participation) >= 0.75) return `Encore ${remaining}, vous y êtes presque`
+  if (goal.category === 'SOMMEIL') return `Plus que ${remaining} de sommeil`
+  if (getProgressRatio(goal) >= 0.75) return `Encore ${remaining}, vous y êtes presque`
   return `Encore ${remaining}, continuez comme ça`
-}
-
-export function getDisplayStatus(participation: Participation): ChallengeStatus | ParticipationStatus {
-  return participation.challenge.status === 'CLOSED' ? 'CLOSED' : participation.status
 }
 
 export function getInitials(name: string): string {

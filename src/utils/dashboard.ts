@@ -1,12 +1,16 @@
-import type { Participation } from '../types/challenge.types'
-import type { MetricType, Progress } from '../types/progress.types'
+import type { MetricType, Progress, ProgressMetric } from '../types/progress.types'
 
-export function getMetricValue(progress: Progress, metricType: MetricType): number {
-  return progress.metrics.find((metric) => metric.metricType === metricType)?.value ?? 0
+export function getMetric(progress: Progress, metricType: MetricType): ProgressMetric | null {
+  const metric = progress.metrics.find((m) => m.metricType === metricType)
+  return metric?.available ? metric : null
 }
 
-export function countActiveObjectives(participations: Participation[]): number {
-  return participations.filter((p) => p.status === 'ACTIVE' && p.challenge.status !== 'CLOSED').length
+export function getMetricValue(progress: Progress, metricType: MetricType): number | null {
+  return getMetric(progress, metricType)?.value ?? null
+}
+
+export function countActive(items: { status: string }[]): number {
+  return items.filter((item) => item.status === 'ACTIVE').length
 }
 
 export function pluralize(count: number, singular: string, plural: string): string {

@@ -1,3 +1,6 @@
+import type { Participation } from './challenge.types'
+import type { Goal } from './goal.types'
+
 export type MetricType =
   | 'WEEKLY_ACTIVE_DAYS'
   | 'STREAK_DAYS'
@@ -6,19 +9,19 @@ export type MetricType =
   | 'GOALS_CLOSED'
   | 'HYDRATION_DAYS'
 
-export type DayStatus = 'DONE' | 'MISSED' | 'TODAY' | 'UPCOMING'
-
-export interface Metric {
-  metricId: string
-  periodStart: string
-  periodEnd: string
+export interface ProgressMetric {
   metricType: MetricType
-  label: string
-  value: number
-  unit: string
+  available: boolean
+  metricId: string | null
+  label: string | null
+  value: number | null
+  unit: string | null
+  periodStart: string | null
+  periodEnd: string | null
 }
 
 export interface Progress {
-  metrics: Metric[]
-  weekActivity: DayStatus[]
+  metrics: ProgressMetric[]
+  goals: Goal[]
+  participations: Participation[]
 }

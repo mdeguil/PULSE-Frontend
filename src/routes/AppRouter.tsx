@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import MainLayout from '../components/layout/MainLayout'
-import ParticipationsProvider from '../context/ParticipationsProvider'
+import AuthProvider from '../context/AuthProvider'
 import AdminPage from '../pages/admin'
 import ChallengeEditor from '../pages/admin/components/ChallengeEditor'
 import ChallengesList from '../pages/admin/components/ChallengesList'
@@ -13,15 +13,20 @@ import DefisPage from '../pages/defis'
 import ObjectifsPage from '../pages/objectifs'
 import ProfilPage from '../pages/profil'
 import ProgressionPage from '../pages/progression'
+import ProtectedRoute from './ProtectedRoute'
 
 function UserPage({ activeHref, children }: { activeHref: string; children: ReactNode }) {
-  return <MainLayout activeHref={activeHref}>{children}</MainLayout>
+  return (
+    <ProtectedRoute role="USER">
+      <MainLayout activeHref={activeHref}>{children}</MainLayout>
+    </ProtectedRoute>
+  )
 }
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <ParticipationsProvider>
+      <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<UserPage activeHref="/"><DashboardPage /></UserPage>} />
@@ -29,7 +34,7 @@ export default function AppRouter() {
           <Route path="/defis/:challengeId?" element={<UserPage activeHref="/defis"><DefisPage /></UserPage>} />
           <Route path="/progression" element={<UserPage activeHref="/progression"><ProgressionPage /></UserPage>} />
           <Route path="/profil" element={<UserPage activeHref="/profil"><ProfilPage /></UserPage>} />
-          <Route path="/admin" element={<AdminPage />}>
+          <Route path="/admin" element={<ProtectedRoute role="FUNCTIONAL_ADMIN"><AdminPage /></ProtectedRoute>}>
             <Route index element={<Navigate to="defis" replace />} />
             <Route path="defis" element={<ChallengesList />} />
             <Route path="defis/nouveau" element={<ChallengeEditor />} />
@@ -40,7 +45,7 @@ export default function AppRouter() {
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </ParticipationsProvider>
+      </AuthProvider>
     </BrowserRouter>
   )
 }

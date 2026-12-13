@@ -3,21 +3,21 @@ import Button from '../../../components/ui/Button'
 import FormField, { fieldControlClass } from '../../../components/ui/FormField'
 import SelectInput from '../../../components/ui/SelectInput'
 import { CATEGORIES, UNITS } from '../../../constants/challenges'
-import type { Category, ObjectiveDraft, Participation } from '../../../types/challenge.types'
+import type { Category } from '../../../types/challenge.types'
+import type { Goal, GoalInput } from '../../../types/goal.types'
 import { getErrorMessage } from '../../../utils/errorMessages'
 
 interface ObjectiveFormProps {
-  participation: Participation | null
+  goal: Goal | null
   labelRef: Ref<HTMLInputElement>
-  onSave: (draft: ObjectiveDraft) => Promise<unknown>
+  onSave: (input: GoalInput) => Promise<unknown>
 }
 
-export default function ObjectiveForm({ participation, labelRef, onSave }: ObjectiveFormProps) {
-  const challenge = participation?.challenge
-  const [title, setTitle] = useState(challenge?.title ?? '')
-  const [category, setCategory] = useState<Category>(challenge?.category ?? 'ACTIVITE')
-  const [targetValue, setTargetValue] = useState(challenge ? String(challenge.targetValue) : '')
-  const [unit, setUnit] = useState(challenge?.unit ?? UNITS[0])
+export default function ObjectiveForm({ goal, labelRef, onSave }: ObjectiveFormProps) {
+  const [label, setLabel] = useState(goal?.label ?? '')
+  const [category, setCategory] = useState<Category>(goal?.category ?? 'ACTIVITE')
+  const [targetValue, setTargetValue] = useState(goal ? String(goal.targetValue) : '')
+  const [unit, setUnit] = useState(goal?.unit ?? UNITS[0])
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
   const [isSaving, setIsSaving] = useState(false)
 
@@ -25,14 +25,14 @@ export default function ObjectiveForm({ participation, labelRef, onSave }: Objec
     event.preventDefault()
     const target = Number(targetValue)
 
-    if (!title.trim() || !(target > 0)) {
+    if (!label.trim() || !(target > 0)) {
       setFeedback({ type: 'error', text: 'Renseignez un libellé et une valeur cible supérieure à 0.' })
       return
     }
 
     setIsSaving(true)
     try {
-      await onSave({ title: title.trim(), category, targetValue: target, unit })
+      await onSave({ label: label.trim(), category, targetValue: target, unit })
       setFeedback({ type: 'success', text: 'Objectif enregistré.' })
     } catch (error) {
       setFeedback({ type: 'error', text: getErrorMessage(error) })
@@ -59,8 +59,8 @@ export default function ObjectiveForm({ participation, labelRef, onSave }: Objec
             id="objective-title"
             className={fieldControlClass}
             placeholder="Faire 30 minutes d’activité"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
+            value={label}
+            onChange={(event) => setLabel(event.target.value)}
           />
         </FormField>
 

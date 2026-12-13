@@ -4,7 +4,7 @@ export type ChallengeStatus = 'OPEN' | 'UPCOMING' | 'CLOSED'
 
 export type ParticipationStatus = 'ACTIVE' | 'LEFT' | 'COMPLETED'
 
-export interface Challenge {
+export interface ChallengeBase {
   challengeId: string
   title: string
   category: Category
@@ -16,17 +16,17 @@ export interface Challenge {
   status: ChallengeStatus
 }
 
+export interface Challenge extends ChallengeBase {
+  joined: boolean
+  joinable: boolean
+  myProgressValue: number | null
+}
+
 export interface Participation {
   participationId: string
-  challenge: Challenge
+  challengeId: string
+  challengeTitle: string
   joinedAt: string
   progressValue: number
   status: ParticipationStatus
-}
-
-export interface ObjectiveDraft {
-  title: string
-  category: Category
-  targetValue: number
-  unit: string
 }

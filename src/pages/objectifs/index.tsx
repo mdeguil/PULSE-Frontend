@@ -3,19 +3,20 @@ import Button from '../../components/ui/Button'
 import HandwrittenNote from '../../components/ui/HandwrittenNote'
 import PageHeader from '../../components/ui/PageHeader'
 import StateMessage from '../../components/ui/StateMessage'
-import { useMyObjectives } from '../../hooks/useMyObjectives'
-import type { ObjectiveDraft } from '../../types/challenge.types'
+import { useGoals } from '../../hooks/useGoals'
+import type { GoalInput } from '../../types/goal.types'
 import ObjectiveCard from './components/ObjectiveCard'
 import ObjectiveForm from './components/ObjectiveForm'
+import GoalActions from './components/GoalActions'
 import './objectifs.css'
 
 export default function ObjectifsPage() {
-  const { objectives, isLoading, error, reload, save } = useMyObjectives()
+  const { goals, isLoading, error, reload, save, updateProgress, suspend, close } = useGoals()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [formKey, setFormKey] = useState(0)
   const labelRef = useRef<HTMLInputElement>(null)
 
-  const selected = objectives.find((p) => p.participationId === selectedId) ?? null
+  const selected = goals.find((g) => g.goalId === selectedId) ?? null
 
   const startNewObjective = () => {
     setSelectedId(null)
@@ -23,14 +24,20 @@ export default function ObjectifsPage() {
     requestAnimationFrame(() => labelRef.current?.focus())
   }
 
-  const selectObjective = (participationId: string) => {
-    setSelectedId(participationId)
+  const selectObjective = (goalId: string) => {
+    setSelectedId(goalId)
     setFormKey((key) => key + 1)
   }
 
-  const handleSave = async (draft: ObjectiveDraft) => {
-    const saved = await save(draft, selected?.participationId)
-    setSelectedId(saved.participationId)
+  const closeGoal = async (goalId: string) => {
+    await close(goalId)
+    setSelectedId(null)
+    setFormKey((key) => key + 1)
+  }
+
+  const handleSave = async (input: GoalInput) => {
+    const saved = await save(input, selected ?? undefined)
+    setSelectedId(saved.goalId)
   }
 
   return (
@@ -62,31 +69,35 @@ export default function ObjectifsPage() {
           {!isLoading && error && (
             <StateMessage action={<Button onClick={reload}>Réessayer</Button>}>{error}</StateMessage>
           )}
-          {!isLoading && !error && objectives.length === 0 && (
+          {!isLoading && !error && goals.length === 0 && (
             <StateMessage>Vous n’avez encore aucun objectif. Lancez-vous avec un premier objectif !</StateMessage>
           )}
           {!isLoading &&
             !error &&
-            objectives.map((participation) => (
+            goals.map((goal) => (
               <ObjectiveCard
-                key={participation.participationId}
-                participation={participation}
-                isSelected={participation.participationId === selectedId}
-                onSelect={
-                  participation.challenge.status === 'CLOSED'
-                    ? undefined
-                    : () => selectObjective(participation.participationId)
-                }
+                key={goal.goalId}
+                goal={goal}
+                isSelected={goal.goalId === selectedId}
+                onSelect={goal.status === 'CLOSED' ? undefined : () => selectObjective(goal.goalId)}
               />
             ))}
         </section>
 
-        <ObjectiveForm
-          key={formKey}
-          participation={selected}
-          labelRef={labelRef}
-          onSave={handleSave}
-        />
+        <div className="flex flex-col gap-4">
+          {selected?.status !== 'SUSPENDED' && (
+            <ObjectiveForm key={formKey} goal={selected} labelRef={labelRef} onSave={handleSave} />
+          )}
+          {selected && selected.status !== 'CLOSED' && (
+            <GoalActions
+              key={selected.goalId}
+              goal={selected}
+              onUpdateProgress={(value) => updateProgress(selected.goalId, value)}
+              onSuspend={() => suspend(selected.goalId)}
+              onClose={() => closeGoal(selected.goalId)}
+            />
+          )}
+        </div>
       </div>
     </>
   )

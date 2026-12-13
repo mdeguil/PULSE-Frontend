@@ -1,19 +1,33 @@
 import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
 import Button from '../../../components/ui/Button'
 import FormField, { fieldControlClass } from '../../../components/ui/FormField'
+import { useAuth } from '../../../hooks/useAuth'
+import { getHomePath } from '../../../utils/auth'
+import { getErrorMessage } from '../../../utils/errorMessages'
 
 export default function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [isPending, setIsPending] = useState(false)
+  const { login } = useAuth()
+  const navigate = useNavigate()
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    setError(
-      !email.trim() || !password
-        ? 'Renseignez votre adresse e-mail et votre mot de passe.'
-        : 'Oups, ces identifiants ne correspondent pas. Vérifiez votre adresse e-mail et votre mot de passe, puis réessayez.',
-    )
+    if (!email.trim() || !password) {
+      setError('Renseignez votre adresse e-mail et votre mot de passe.')
+      return
+    }
+    setIsPending(true)
+    try {
+      const user = await login({ email: email.trim(), password })
+      navigate(getHomePath(user.role), { replace: true })
+    } catch (err) {
+      setError(getErrorMessage(err))
+      setIsPending(false)
+    }
   }
 
   return (
@@ -47,8 +61,8 @@ export default function LoginForm() {
           />
         </FormField>
 
-        <Button type="submit" fullWidth className="mt-2">
-          Se connecter
+        <Button type="submit" fullWidth className="mt-2" disabled={isPending}>
+          {isPending ? 'Connexion…' : 'Se connecter'}
         </Button>
       </form>
 

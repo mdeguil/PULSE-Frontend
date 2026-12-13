@@ -13,8 +13,9 @@ export function formatShortDate(isoDate: string): string {
   return shortDate.format(parseDate(isoDate))
 }
 
-export function formatFullDate(isoDate: string): string {
-  return fullDate.format(new Date(isoDate))
+export function formatFullDate(isoDateTime: string): string {
+  const hasTimeZone = /(Z|[+-]\d{2}:?\d{2})$/.test(isoDateTime)
+  return fullDate.format(new Date(hasTimeZone ? isoDateTime : `${isoDateTime}Z`))
 }
 
 export function validateChallenge(input: ChallengeInput): string | null {

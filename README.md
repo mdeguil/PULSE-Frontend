@@ -12,6 +12,7 @@ Ce dépôt contient uniquement le frontend. L'API est développée dans un dép�
 - [Stack technique](#stack-technique)
 - [Prérequis](#prérequis)
 - [Installation](#installation)
+- [Configuration](#configuration)
 - [Lancement](#lancement)
 - [Dépannage](#dépannage)
 - [Scripts disponibles](#scripts-disponibles)
@@ -130,16 +131,59 @@ git checkout -b tonPrenom
 
 ---
 
+## Configuration
+
+Le front lit sa configuration dans un fichier `.env` (non versionné). Le créer à partir du modèle, à la racine du projet :
+
+macOS / Ubuntu :
+
+```bash
+cp .env.example .env
+```
+
+Windows (PowerShell) :
+
+```powershell
+Copy-Item .env.example .env
+```
+
+| Variable | Valeur par défaut | Rôle |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | `/api/v1` | URL de l'API PULSE vue par le navigateur, préfixe `/api/v1` inclus |
+| `API_PROXY_TARGET` | `http://localhost:8080` | Backend vers lequel `npm run dev` relaie les appels `/api` (proxy Vite : même origine, pas de CORS) |
+
+> Toute variable `VITE_*` est publique une fois le front buildé : n'y mettre aucun secret.
+> `API_PROXY_TARGET` ne sert qu'au serveur de développement et n'est pas incluse dans le build.
+> Après une modification du `.env`, relancer `npm run dev`.
+
+---
+
 ## Lancement
+
+Le front affiche les données du **backend PULSE**, qui doit tourner avant : suivre le « Démarrage rapide » du README du dépôt `PULSE-Backend` (Mock API d'authentification, base PostgreSQL, puis `mvnw spring-boot:run`). Le backend est prêt quand son terminal affiche `Started PulseBackendApplication` sur le port 8080.
+
+Puis, dans un autre terminal, à la racine de `PULSE-Frontend` (même commande sur macOS, Ubuntu et Windows) :
 
 ```bash
 npm run dev
 ```
 
-L'application est disponible sur **http://localhost:5173**.
+L'application est disponible sur **http://localhost:5173**. Se connecter avec un compte de démo du backend (`alex.martin@demo.healthaicoach.fr` pour l'espace salarié, `lea.bernard@demo.healthaicoach.fr` pour l'administration ; mots de passe à demander à l'équipe).
+
 Pour l'ouvrir depuis un autre appareil du réseau (téléphone par exemple) : `npm run dev -- --host`.
 
 Pour arrêter le serveur : `Ctrl + C` dans le terminal.
+
+### Résumé : lancer tout le projet
+
+| Ordre | Où | macOS / Ubuntu | Windows (PowerShell) |
+| --- | --- | --- | --- |
+| 1 | `PULSE-Backend` | `docker start pulse-db` | `docker start pulse-db` |
+| 2 | `PULSE-Backend` | `API_PORT=5001 docker compose -f Mock/docker/docker-compose.yml up -d` | `$env:API_PORT = "5001"; docker compose -f Mock/docker/docker-compose.yml up -d` |
+| 3 | `PULSE-Backend/pulse` | `sh ./mvnw spring-boot:run` | `.\mvnw.cmd spring-boot:run` |
+| 4 | `PULSE-Frontend` | `npm run dev` | `npm run dev` |
+
+La première fois, faire d'abord l'installation complète décrite dans le README du backend (création de la base et du `.env` du backend), puis l'[installation](#installation) et la [configuration](#configuration) du front.
 
 ---
 
@@ -151,6 +195,10 @@ Pour arrêter le serveur : `Ctrl + C` dans le terminal.
 | `command not found: node` ou `npm` | Node.js n'est pas installé : voir [Installer les outils manquants](#installer-les-outils-manquants) |
 | `Vite requires Node.js version 20.19+ or 22.12+` | Node.js trop ancien : `nvm install 22 && nvm use 22` |
 | `Port 5173 is in use` | Un autre serveur tourne déjà : l'arrêter, ou lire dans le terminal le nouveau port proposé par Vite |
+| Page blanche, console : `VITE_API_BASE_URL is not defined` | Créer le `.env` : `cp .env.example .env`, puis relancer `npm run dev` |
+| « Impossible de joindre le serveur » | Le backend ne tourne pas ou `VITE_API_BASE_URL` est faux |
+| « Le service de connexion est momentanément indisponible » | La Mock API d'authentification du backend est arrêtée : relancer l'étape 2 du résumé |
+| Les appels `/api` répondent 404 ou la page reste vide après connexion | `API_PROXY_TARGET` manque dans `.env` ou le backend n'est pas sur ce port ; relancer `npm run dev` après correction |
 | Erreurs bizarres après un `git pull` | Les dépendances ont changé : relancer `npm ci` |
 | `npm ci` échoue avec une erreur de cache | Lancer `npm cache clean --force` puis relancer `npm ci` |
 | `Permission denied` lors du `git clone` | Pas d'accès au dépôt : demander à être ajouté sur GitHub |
@@ -175,32 +223,34 @@ PULSE-Frontend/
 ├── .github/             Configuration GitHub (CODEOWNERS)
 ├── public/              Fichiers servis tels quels (icônes)
 ├── src/
-│   ├── api/             Appels HTTP vers l'API (client, requêtes par ressource)
+│   ├── api/             Client HTTP unique (apiClient) et appels par ressource
 │   ├── assets/
 │   │   ├── icons/       Icônes
 │   │   └── images/      Images
 │   ├── components/
-│   │   ├── layout/      Structure des pages (header, navbar, footer, layout)
-│   │   └── ui/          Composants réutilisables (boutons, champs, cartes…)
-│   ├── constants/       Valeurs fixes et configuration de l'application
-│   ├── context/         Contextes React partagés (authentification…)
-│   ├── hooks/           Hooks personnalisés (useAuth…)
+│   │   ├── layout/      Structure des pages (header, navbar, layouts)
+│   │   └── ui/          Composants réutilisables (boutons, champs, badges…)
+│   ├── constants/       Configuration (lecture du .env) et libellés
+│   ├── context/         Contexte d'authentification (AuthProvider)
+│   ├── hooks/           Hooks partagés (useAuth, useApiData, chargement par page…)
 │   ├── pages/           Une page par dossier
-│   │   ├── auth/        Connexion, inscription
-│   │   ├── challenges/  Liste et détail des défis
-│   │   ├── coach/       Échanges avec le coach
+│   │   ├── admin/       Administration des défis et contenus (FUNCTIONAL_ADMIN)
+│   │   ├── auth/        Connexion
 │   │   ├── dashboard/   Tableau de bord
-│   │   ├── not-found/   Page 404
-│   │   └── profile/     Profil utilisateur
-│   ├── routes/          Définition des routes de l'application
+│   │   ├── defis/       Liste et détail des défis
+│   │   ├── objectifs/   Objectifs personnels
+│   │   ├── profil/      Profil et préférences
+│   │   └── progression/ Synthèse de progression
+│   ├── routes/          Routes et garde par rôle (ProtectedRoute)
 │   ├── styles/          Styles globaux et variables CSS
 │   ├── types/           Types TypeScript partagés
 │   ├── utils/           Fonctions utilitaires
 │   ├── App.jsx          Composant racine
 │   └── main.jsx         Point d'entrée
+├── .env.example         Modèle de configuration (à copier en .env)
 ├── index.html
 ├── package.json
-└── vite.config.js
+└── vite.config.js       Config Vite (proxy /api vers le backend)
 ```
 
 **Règles de rangement**
