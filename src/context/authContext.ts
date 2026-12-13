@@ -3,7 +3,7 @@ import type { CurrentUser, LoginCredentials } from '../types/user.types'
 
 export type AuthStatus = 'loading' | 'authenticated' | 'anonymous'
 
-export interface AuthState {
+interface AuthState {
   status: AuthStatus
   user: CurrentUser | null
   login: (credentials: LoginCredentials) => Promise<CurrentUser>

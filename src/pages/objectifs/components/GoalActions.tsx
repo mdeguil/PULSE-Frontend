@@ -3,7 +3,7 @@ import Button from '../../../components/ui/Button'
 import FormField, { fieldControlClass } from '../../../components/ui/FormField'
 import type { Goal } from '../../../types/goal.types'
 import { getErrorMessage } from '../../../utils/errorMessages'
-import { formatProgressValue } from '../../../utils/helpers'
+import { formatProgressValue } from '../../../utils/goal'
 
 interface GoalActionsProps {
   goal: Goal

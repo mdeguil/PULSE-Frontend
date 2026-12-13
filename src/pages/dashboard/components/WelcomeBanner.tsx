@@ -1,6 +1,6 @@
 import HandwrittenNote from '../../../components/ui/HandwrittenNote'
-import HighlightedText from '../../../components/ui/HighlightedText'
-import { pluralize } from '../../../utils/dashboard'
+import HighlightedText from './HighlightedText'
+import { pluralize } from '../../../utils/format'
 import PeopleIllustration from '../../../components/ui/PeopleIllustration'
 
 interface WelcomeBannerProps {

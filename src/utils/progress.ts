@@ -12,11 +12,3 @@ export function getMetricValue(progress: Progress, metricType: MetricType): numb
 export function countActive(items: { status: string }[]): number {
   return items.filter((item) => item.status === 'ACTIVE').length
 }
-
-export function pluralize(count: number, singular: string, plural: string): string {
-  return `${count} ${count > 1 ? plural : singular}`
-}
-
-export function getFirstName(displayName: string): string {
-  return displayName.split(' ')[0]
-}

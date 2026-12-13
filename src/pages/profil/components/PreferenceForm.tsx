@@ -2,15 +2,11 @@ import { useState, type FormEvent } from 'react'
 import Button from '../../../components/ui/Button'
 import FormField from '../../../components/ui/FormField'
 import SelectInput from '../../../components/ui/SelectInput'
-import { CATEGORIES } from '../../../constants/challenges'
+import { CATEGORIES, PREFERRED_TIMES, REMINDER_FREQUENCIES } from '../../../constants/options'
 import type { Category } from '../../../types/challenge.types'
 import type { Preference, PreferredTime, ReminderFrequency } from '../../../types/preference.types'
 import { getErrorMessage } from '../../../utils/errorMessages'
 import Toggle from './Toggle'
-
-const REMINDER_FREQUENCIES: ReminderFrequency[] = ['QUOTIDIEN', 'HEBDOMADAIRE', 'AUCUN']
-
-const PREFERRED_TIMES: PreferredTime[] = ['MATIN', 'MIDI', 'SOIR']
 
 const EMPTY_PREFERENCE: Preference = {
   priorityTheme: CATEGORIES[0],

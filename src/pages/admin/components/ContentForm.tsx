@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import FormField, { fieldControlClass } from '../../../components/ui/FormField'
 import SelectInput from '../../../components/ui/SelectInput'
-import { CONTENT_STATUSES, CONTENT_TYPES } from '../../../constants/admin'
-import { CATEGORIES } from '../../../constants/challenges'
+import { CONTENT_STATUSES, CONTENT_TYPES } from '../../../constants/options'
+import { CATEGORIES } from '../../../constants/options'
 import type { Category } from '../../../types/challenge.types'
 import type { ContentInput, ContentStatus, ContentType } from '../../../types/content.types'
-import { validateContent } from '../../../utils/admin'
+import { validateContent } from '../../../utils/validation'
 import AdminFormPanel from './AdminFormPanel'
 
 const EMPTY_CONTENT: ContentInput = { title: '', type: 'ARTICLE', category: 'ACTIVITE', status: 'DRAFT' }

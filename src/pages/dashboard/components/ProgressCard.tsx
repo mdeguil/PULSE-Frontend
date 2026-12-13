@@ -1,5 +1,5 @@
 import ArrowLink from '../../../components/ui/ArrowLink'
-import { pluralize } from '../../../utils/dashboard'
+import { pluralize } from '../../../utils/format'
 import WeekTracker from './WeekTracker'
 
 interface ProgressCardProps {

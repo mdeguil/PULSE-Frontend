@@ -1,4 +1,4 @@
-import { getInitials } from '../../utils/helpers'
+import { getInitials } from '../../utils/format'
 
 export default function UserBadge({ displayName, light = false }: { displayName: string; light?: boolean }) {
   return (

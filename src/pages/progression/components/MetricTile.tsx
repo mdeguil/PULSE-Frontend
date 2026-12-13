@@ -1,6 +1,6 @@
 import { METRIC_LABELS } from '../../../constants/labels'
 import type { ProgressMetric } from '../../../types/progress.types'
-import { formatNumber } from '../../../utils/helpers'
+import { formatNumber } from '../../../utils/format'
 
 export default function MetricTile({ metric }: { metric: ProgressMetric }) {
   const hasValue = metric.available && metric.value !== null

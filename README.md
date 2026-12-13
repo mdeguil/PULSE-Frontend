@@ -221,19 +221,16 @@ La première fois, faire d'abord l'installation complète décrite dans le READM
 ```
 PULSE-Frontend/
 ├── .github/             Configuration GitHub (CODEOWNERS)
-├── public/              Fichiers servis tels quels (icônes)
+├── docs/                Documentation propre au frontend
 ├── src/
-│   ├── api/             Client HTTP unique (apiClient) et appels par ressource
-│   ├── assets/
-│   │   ├── icons/       Icônes
-│   │   └── images/      Images
+│   ├── api/             Client HTTP unique (apiClient), jeton de session et appels par ressource
 │   ├── components/
-│   │   ├── layout/      Structure des pages (header, navbar, layouts)
-│   │   └── ui/          Composants réutilisables (boutons, champs, badges…)
-│   ├── constants/       Configuration (lecture du .env) et libellés
+│   │   ├── layout/      Structure des pages (layouts, navbar, logo, déconnexion)
+│   │   └── ui/          Composants réutilisés par plusieurs pages (boutons, champs, badges…)
+│   ├── constants/       Configuration (lecture du .env), libellés et listes de valeurs des formulaires
 │   ├── context/         Contexte d'authentification (AuthProvider)
-│   ├── hooks/           Hooks partagés (useAuth, useApiData, chargement par page…)
-│   ├── pages/           Une page par dossier
+│   ├── hooks/           Hooks partagés (useAuth, useApiData, chargement des données par page)
+│   ├── pages/           Une page par dossier, avec ses composants dans components/
 │   │   ├── admin/       Administration des défis et contenus (FUNCTIONAL_ADMIN)
 │   │   ├── auth/        Connexion
 │   │   ├── dashboard/   Tableau de bord
@@ -242,9 +239,9 @@ PULSE-Frontend/
 │   │   ├── profil/      Profil et préférences
 │   │   └── progression/ Synthèse de progression
 │   ├── routes/          Routes et garde par rôle (ProtectedRoute)
-│   ├── styles/          Styles globaux et variables CSS
-│   ├── types/           Types TypeScript partagés
-│   ├── utils/           Fonctions utilitaires
+│   ├── styles/          Styles globaux et thème Tailwind (global.css)
+│   ├── types/           Types TypeScript alignés sur les DTO du backend
+│   ├── utils/           Fonctions utilitaires (format, dates, objectifs, progression, validation, erreurs)
 │   ├── App.jsx          Composant racine
 │   └── main.jsx         Point d'entrée
 ├── .env.example         Modèle de configuration (à copier en .env)

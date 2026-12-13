@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import PageHeader from '../../../components/ui/PageHeader'
-import TabNav from '../../../components/ui/TabNav'
+import TabNav from './TabNav'
 
 const ADMIN_TABS = [
   { label: 'Défis', to: '/admin/defis' },

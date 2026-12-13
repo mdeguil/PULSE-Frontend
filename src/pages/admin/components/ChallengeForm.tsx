@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import FormField, { fieldControlClass } from '../../../components/ui/FormField'
 import SelectInput from '../../../components/ui/SelectInput'
-import { CHALLENGE_STATUSES } from '../../../constants/admin'
-import { CATEGORIES, UNITS } from '../../../constants/challenges'
+import { CHALLENGE_STATUSES } from '../../../constants/options'
+import { CATEGORIES, UNITS } from '../../../constants/options'
 import type { ChallengeInput } from '../../../types/admin.types'
 import type { Category, ChallengeStatus } from '../../../types/challenge.types'
-import { validateChallenge } from '../../../utils/admin'
+import { validateChallenge } from '../../../utils/validation'
 import AdminFormPanel from './AdminFormPanel'
 
 const EMPTY_CHALLENGE: ChallengeInput = {

@@ -1,14 +1,7 @@
 import type { Goal } from '../types/goal.types'
+import { formatNumber, getBaseUnit } from './format'
 
 const HIDDEN_VALUE_UNITS = ['pas']
-
-export function formatNumber(value: number): string {
-  return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(value)
-}
-
-export function getBaseUnit(unit: string): string {
-  return unit.split('/')[0].trim()
-}
 
 export function getProgressRatio({ currentValue, targetValue }: Goal): number {
   return Math.min(currentValue / targetValue, 1)
@@ -36,13 +29,4 @@ export function getProgressHint(goal: Goal): string {
   if (goal.category === 'SOMMEIL') return `Plus que ${remaining} de sommeil`
   if (getProgressRatio(goal) >= 0.75) return `Encore ${remaining}, vous y êtes presque`
   return `Encore ${remaining}, continuez comme ça`
-}
-
-export function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
 }

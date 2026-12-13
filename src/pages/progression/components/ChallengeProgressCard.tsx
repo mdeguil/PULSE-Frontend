@@ -1,5 +1,5 @@
 import type { Challenge, Participation } from '../../../types/challenge.types'
-import { formatNumber, getBaseUnit } from '../../../utils/helpers'
+import { formatNumber, getBaseUnit } from '../../../utils/format'
 
 interface ChallengeProgressCardProps {
   participations: Participation[]

@@ -1,7 +1,8 @@
 import PeopleIllustration from '../../../components/ui/PeopleIllustration'
 import StatusBadge from '../../../components/ui/StatusBadge'
 import type { Challenge } from '../../../types/challenge.types'
-import { formatPeriod, formatTarget } from '../../../utils/challenge'
+import { formatPeriod } from '../../../utils/date'
+import { formatTarget } from '../../../utils/format'
 import ChallengeActions from './ChallengeActions'
 import InfoTile from './InfoTile'
 

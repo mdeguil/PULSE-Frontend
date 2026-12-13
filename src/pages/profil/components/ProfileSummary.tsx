@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import HandwrittenNote from '../../../components/ui/HandwrittenNote'
 import IconBox from '../../../components/ui/IconBox'
 import type { Preference } from '../../../types/preference.types'
-import { getInitials } from '../../../utils/helpers'
+import { getInitials } from '../../../utils/format'
 
 const NOT_DEFINED = 'à définir'
 

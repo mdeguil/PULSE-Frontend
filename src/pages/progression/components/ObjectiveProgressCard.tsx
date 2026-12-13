@@ -1,7 +1,7 @@
 import ArrowLink from '../../../components/ui/ArrowLink'
 import ProgressBar from '../../../components/ui/ProgressBar'
 import type { Goal } from '../../../types/goal.types'
-import { formatProgressValue, getProgressRatio } from '../../../utils/helpers'
+import { formatProgressValue, getProgressRatio } from '../../../utils/goal'
 
 export default function ObjectiveProgressCard({ goals }: { goals: Goal[] }) {
   return (

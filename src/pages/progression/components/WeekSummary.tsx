@@ -1,7 +1,6 @@
 import HandwrittenNote from '../../../components/ui/HandwrittenNote'
-import { pluralize } from '../../../utils/dashboard'
-
-const WEEK_LENGTH = 7
+import { DAYS_PER_WEEK } from '../../../constants/options'
+import { pluralize } from '../../../utils/format'
 
 interface WeekSummaryProps {
   firstName: string
@@ -33,13 +32,13 @@ export default function WeekSummary({ firstName, activeDays }: WeekSummaryProps)
         </div>
         <p className="mt-1.5 max-w-[300px] text-[14px] leading-relaxed text-ink-soft">
           {activeDays > 0
-            ? `${pluralize(activeDays, 'jour actif', 'jours actifs')} sur 7. Chaque petit geste compte, continuez à votre rythme.`
+            ? `${pluralize(activeDays, 'jour actif', 'jours actifs')} sur ${DAYS_PER_WEEK}. Chaque petit geste compte, continuez à votre rythme.`
             : 'Pas encore d’activité cette semaine. Un petit pas suffit pour commencer.'}
         </p>
       </div>
 
       <div className="flex gap-2.5" aria-hidden="true">
-        {Array.from({ length: WEEK_LENGTH }, (_, index) => (
+        {Array.from({ length: DAYS_PER_WEEK }, (_, index) => (
           <DayBox key={index} isActive={index < activeDays} />
         ))}
       </div>

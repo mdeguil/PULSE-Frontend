@@ -3,12 +3,7 @@ import HandwrittenNote from '../../../components/ui/HandwrittenNote'
 import ProgressBar from '../../../components/ui/ProgressBar'
 import StatusBadge from '../../../components/ui/StatusBadge'
 import type { Goal, GoalStatus } from '../../../types/goal.types'
-import {
-  formatProgressValue,
-  getProgressHint,
-  getProgressRatio,
-  isGoalReached,
-} from '../../../utils/helpers'
+import { formatProgressValue, getProgressHint, getProgressRatio, isGoalReached } from '../../../utils/goal'
 
 const STATUS_HINTS: Partial<Record<GoalStatus, string>> = {
   SUSPENDED: 'Objectif en pause',
