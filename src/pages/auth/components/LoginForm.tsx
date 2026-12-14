@@ -5,19 +5,26 @@ import FormField, { fieldControlClass } from '../../../components/ui/FormField'
 import { useAuth } from '../../../hooks/useAuth'
 import { getHomePath } from '../../../utils/auth'
 import { getErrorMessage } from '../../../utils/errorMessages'
+import { fieldErrorId } from '../../../utils/form'
 
 export default function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({})
   const [isPending, setIsPending] = useState(false)
   const { login } = useAuth()
   const navigate = useNavigate()
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    if (!email.trim() || !password) {
-      setError('Renseignez votre adresse e-mail et votre mot de passe.')
+    const errors = {
+      email: email.trim() ? undefined : 'Renseignez votre adresse e-mail.',
+      password: password ? undefined : 'Renseignez votre mot de passe.',
+    }
+    setFieldErrors(errors)
+    setError(null)
+    if (errors.email || errors.password) {
       return
     }
     setIsPending(true)
@@ -38,9 +45,11 @@ export default function LoginForm() {
       </h1>
 
       <form className="mt-8 flex flex-col gap-[25px]" onSubmit={handleSubmit} noValidate>
-        <FormField label="Adresse e-mail" htmlFor="login-email">
+        <FormField label="Adresse e-mail" htmlFor="login-email" error={fieldErrors.email}>
           <input
             id="login-email"
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? fieldErrorId('login-email') : undefined}
             type="email"
             autoComplete="username"
             className={fieldControlClass}
@@ -50,9 +59,11 @@ export default function LoginForm() {
           />
         </FormField>
 
-        <FormField label="Mot de passe" htmlFor="login-password">
+        <FormField label="Mot de passe" htmlFor="login-password" error={fieldErrors.password}>
           <input
             id="login-password"
+            aria-invalid={Boolean(fieldErrors.password)}
+            aria-describedby={fieldErrors.password ? fieldErrorId('login-password') : undefined}
             type="password"
             autoComplete="current-password"
             className={fieldControlClass}

@@ -2,11 +2,15 @@ import type { ChallengeInput } from '../types/admin.types'
 import type { ContentInput } from '../types/content.types'
 
 export function validateChallenge(input: ChallengeInput): string | null {
-  if (!input.title.trim() || !input.description.trim() || !input.unit.trim()) {
-    return 'Renseignez le titre, la description et l’unité.'
-  }
-  if (!input.startDate || !input.endDate) {
-    return 'Renseignez la période du défi.'
+  const missing = [
+    !input.title.trim() && 'titre',
+    !input.description.trim() && 'description',
+    !input.startDate && 'date de début',
+    !input.endDate && 'date de fin',
+    !input.unit.trim() && 'unité',
+  ].filter(Boolean)
+  if (missing.length > 0) {
+    return `Champ obligatoire manquant : ${missing.join(', ')}.`
   }
   if (input.startDate > input.endDate) {
     return 'La date de fin doit être après la date de début.'

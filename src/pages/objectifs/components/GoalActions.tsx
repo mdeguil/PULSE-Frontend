@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import Button from '../../../components/ui/Button'
+import ConfirmButton from '../../../components/ui/ConfirmButton'
 import FormField, { fieldControlClass } from '../../../components/ui/FormField'
 import type { Goal } from '../../../types/goal.types'
 import { getErrorMessage } from '../../../utils/errorMessages'
-import { formatProgressValue } from '../../../utils/goal'
+import { fieldErrorId } from '../../../utils/form'
 
 interface GoalActionsProps {
   goal: Goal
@@ -16,6 +17,7 @@ type Feedback = { type: 'success' | 'error'; text: string }
 
 export default function GoalActions({ goal, onUpdateProgress, onSuspend, onClose }: GoalActionsProps) {
   const [progress, setProgress] = useState(String(goal.currentValue))
+  const [progressError, setProgressError] = useState<string>()
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [isPending, setIsPending] = useState(false)
   const isActive = goal.status === 'ACTIVE'
@@ -35,53 +37,60 @@ export default function GoalActions({ goal, onUpdateProgress, onSuspend, onClose
   const handleProgress = (event: FormEvent) => {
     event.preventDefault()
     const value = Number(progress)
-    if (progress.trim() === '' || !(value >= 0)) {
-      setFeedback({ type: 'error', text: 'La progression doit être un nombre positif ou nul.' })
-      return
+    const isValid = progress.trim() !== '' && value >= 0
+    setProgressError(isValid ? undefined : 'La progression doit être un nombre positif ou nul.')
+    setFeedback(null)
+    if (isValid) {
+      run(() => onUpdateProgress(value), 'Progression mise à jour.')
     }
-    run(() => onUpdateProgress(value), 'Progression mise à jour.')
   }
 
   return (
-    <section className="bg-white px-[29px] py-[25px] shadow-card" aria-labelledby="goal-actions-title">
-      <h2 id="goal-actions-title" className="text-[18px] font-bold text-ink">
-        Suivi de l’objectif
-      </h2>
-      <p className="mt-1 text-[13px] text-ink-soft">Progression actuelle : {formatProgressValue(goal)}</p>
+    <section aria-label="Suivi de l’objectif">
 
       {isActive ? (
-        <form className="mt-5 flex items-end gap-3" onSubmit={handleProgress} noValidate>
+        <form className="flex items-start gap-3" onSubmit={handleProgress} noValidate>
           <div className="flex-1">
-            <FormField label="Nouvelle progression" htmlFor="goal-progress">
+            <FormField label="Nouvelle progression" htmlFor="goal-progress" error={progressError}>
               <input
                 id="goal-progress"
                 type="number"
                 min="0"
                 step="any"
                 inputMode="decimal"
+                aria-invalid={Boolean(progressError)}
+                aria-describedby={progressError ? fieldErrorId('goal-progress') : undefined}
                 className={fieldControlClass}
                 value={progress}
                 onChange={(event) => setProgress(event.target.value)}
               />
             </FormField>
           </div>
-          <Button type="submit" disabled={isPending}>
+          <Button type="submit" disabled={isPending} className="mt-[29px]">
             Mettre à jour
           </Button>
         </form>
       ) : (
-        <p className="mt-4 text-[13px] text-ink-soft">Objectif suspendu : il ne peut plus être modifié, mais vous pouvez le clôturer.</p>
+        <p className="text-[13px] text-ink-soft">Objectif suspendu : il ne peut plus être modifié, mais vous pouvez le clôturer.</p>
       )}
 
-      <div className="mt-5 flex gap-3">
+      <div className="mt-5 flex flex-wrap gap-3">
         {isActive && (
-          <Button variant="secondary" disabled={isPending} onClick={() => run(onSuspend, 'Objectif suspendu.')}>
-            Suspendre
-          </Button>
+          <ConfirmButton
+            label="Suspendre"
+            question="Suspendre cet objectif ?"
+            confirmLabel="Oui, suspendre"
+            disabled={isPending}
+            onConfirm={() => run(onSuspend, 'Objectif suspendu.')}
+          />
         )}
-        <Button variant="secondary" disabled={isPending} onClick={() => run(onClose, 'Objectif clôturé.')}>
-          Clôturer
-        </Button>
+        <ConfirmButton
+          label="Clôturer"
+          question="Clôturer définitivement cet objectif ?"
+          confirmLabel="Oui, clôturer"
+          disabled={isPending}
+          onConfirm={() => run(onClose, 'Objectif clôturé.')}
+        />
       </div>
 
       {feedback && (

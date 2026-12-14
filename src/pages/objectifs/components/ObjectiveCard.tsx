@@ -13,17 +13,18 @@ const STATUS_HINTS: Partial<Record<GoalStatus, string>> = {
 interface ObjectiveCardProps {
   goal: Goal
   isSelected: boolean
-  onSelect?: () => void
+  onSelect: () => void
 }
 
 export default function ObjectiveCard({ goal, isSelected, onSelect }: ObjectiveCardProps) {
   const isReached = isGoalReached(goal)
-  const Container = onSelect ? 'button' : 'article'
 
   return (
-    <Container
-      {...(onSelect && { type: 'button', onClick: onSelect, 'aria-pressed': isSelected })}
-      className={`objective-card flex w-full gap-[17px] bg-white px-[23px] pt-5 pb-[21px] text-left shadow-card ${onSelect ? 'cursor-pointer' : ''} ${isSelected ? 'is-selected' : ''}`}
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-expanded={isSelected}
+      className={`selectable-card flex w-full cursor-pointer gap-[17px] bg-white px-[23px] pt-5 pb-[21px] text-left shadow-card ${isSelected ? 'is-selected' : ''}`}
     >
       <CategoryIcon category={goal.category} />
       <div className="min-w-0 flex-1">
@@ -48,6 +49,6 @@ export default function ObjectiveCard({ goal, isSelected, onSelect }: ObjectiveC
           <span className="shrink-0 font-semibold text-ink-muted">{formatProgressValue(goal)}</span>
         </div>
       </div>
-    </Container>
+    </button>
   )
 }

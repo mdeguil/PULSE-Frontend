@@ -9,7 +9,7 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, highlight, subtitle, action }: PageHeaderProps) {
   return (
-    <div className="flex items-end justify-between gap-6">
+    <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
       <div>
         <h1 className="text-[36px] leading-tight font-bold tracking-tight text-ink">
           {title}{' '}

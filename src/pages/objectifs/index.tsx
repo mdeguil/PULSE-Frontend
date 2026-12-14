@@ -1,43 +1,34 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
 import Button from '../../components/ui/Button'
 import HandwrittenNote from '../../components/ui/HandwrittenNote'
 import PageHeader from '../../components/ui/PageHeader'
 import StateMessage from '../../components/ui/StateMessage'
 import { useGoals } from '../../hooks/useGoals'
 import type { GoalInput } from '../../types/goal.types'
+import GoalDetail from './components/GoalDetail'
 import ObjectiveCard from './components/ObjectiveCard'
 import ObjectiveForm from './components/ObjectiveForm'
-import GoalActions from './components/GoalActions'
 import './objectifs.css'
 
+const NEW_GOAL = 'nouveau'
+
 export default function ObjectifsPage() {
+  const { goalId } = useParams()
+  const navigate = useNavigate()
   const { goals, isLoading, error, reload, save, updateProgress, suspend, close } = useGoals()
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [formKey, setFormKey] = useState(0)
-  const labelRef = useRef<HTMLInputElement>(null)
+  const [createdId, setCreatedId] = useState<string | null>(null)
 
-  const selected = goals.find((g) => g.goalId === selectedId) ?? null
+  const isCreating = goalId === NEW_GOAL
+  const selected = goals.find((g) => g.goalId === goalId)
 
-  const startNewObjective = () => {
-    setSelectedId(null)
-    setFormKey((key) => key + 1)
-    requestAnimationFrame(() => labelRef.current?.focus())
-  }
+  const toggleGoal = (id: string) => navigate(id === goalId ? '/objectifs' : `/objectifs/${id}`)
+  const startNewObjective = () => navigate(`/objectifs/${NEW_GOAL}`)
 
-  const selectObjective = (goalId: string) => {
-    setSelectedId(goalId)
-    setFormKey((key) => key + 1)
-  }
-
-  const closeGoal = async (goalId: string) => {
-    await close(goalId)
-    setSelectedId(null)
-    setFormKey((key) => key + 1)
-  }
-
-  const handleSave = async (input: GoalInput) => {
-    const saved = await save(input, selected ?? undefined)
-    setSelectedId(saved.goalId)
+  const create = async (input: GoalInput) => {
+    const created = await save(input)
+    setCreatedId(created.goalId)
+    navigate(`/objectifs/${created.goalId}`)
   }
 
   return (
@@ -48,13 +39,15 @@ export default function ObjectifsPage() {
         subtitle="Petit à petit, chaque pas compte."
         action={
           <div className="flex items-center gap-2">
-            <span className="objectives-hint">
-              <HandwrittenNote className="text-[21px]">un à la fois, c’est très bien</HandwrittenNote>
-              <svg className="objectives-hint__arrow text-brand" viewBox="0 0 64 30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <path d="M2 8c14-6 34-6 44 4s8 14 8 14" />
-                <path d="M47 21l7 6 4-9" />
-              </svg>
-            </span>
+            <div className="hidden md:block">
+              <span className="objectives-hint">
+                <HandwrittenNote className="text-[21px]">un à la fois, c’est très bien</HandwrittenNote>
+                <svg className="objectives-hint__arrow text-brand" viewBox="0 0 64 30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M2 8c14-6 34-6 44 4s8 14 8 14" />
+                  <path d="M47 21l7 6 4-9" />
+                </svg>
+              </span>
+            </div>
             <Button onClick={startNewObjective} className="px-[23px]">
               <span className="text-[22px] leading-none font-normal" aria-hidden="true">+</span>
               Nouvel objectif
@@ -69,8 +62,10 @@ export default function ObjectifsPage() {
           {!isLoading && error && (
             <StateMessage action={<Button onClick={reload}>Réessayer</Button>}>{error}</StateMessage>
           )}
-          {!isLoading && !error && goals.length === 0 && (
-            <StateMessage>Vous n’avez encore aucun objectif. Lancez-vous avec un premier objectif !</StateMessage>
+          {!isLoading && !error && !goals.some((g) => g.status === 'ACTIVE') && (
+            <StateMessage action={<Button onClick={startNewObjective}>Créer un objectif</Button>}>
+              Aucun objectif actif pour le moment. Lancez-vous avec un nouvel objectif !
+            </StateMessage>
           )}
           {!isLoading &&
             !error &&
@@ -78,26 +73,30 @@ export default function ObjectifsPage() {
               <ObjectiveCard
                 key={goal.goalId}
                 goal={goal}
-                isSelected={goal.goalId === selectedId}
-                onSelect={goal.status === 'CLOSED' ? undefined : () => selectObjective(goal.goalId)}
+                isSelected={goal.goalId === goalId}
+                onSelect={() => toggleGoal(goal.goalId)}
               />
             ))}
         </section>
 
-        <div className="flex flex-col gap-4">
-          {selected?.status !== 'SUSPENDED' && (
-            <ObjectiveForm key={formKey} goal={selected} labelRef={labelRef} onSave={handleSave} />
-          )}
-          {selected && selected.status !== 'CLOSED' && (
-            <GoalActions
+        {!isLoading && !error && isCreating && <ObjectiveForm goal={null} onSave={create} onCancel={() => navigate('/objectifs')} />}
+        {!isLoading &&
+          !error &&
+          goalId &&
+          !isCreating &&
+          (selected ? (
+            <GoalDetail
               key={selected.goalId}
               goal={selected}
+              notice={selected.goalId === createdId ? 'Objectif créé.' : undefined}
+              onSave={(input) => save(input, selected)}
               onUpdateProgress={(value) => updateProgress(selected.goalId, value)}
               onSuspend={() => suspend(selected.goalId)}
-              onClose={() => closeGoal(selected.goalId)}
+              onClose={() => close(selected.goalId)}
             />
-          )}
-        </div>
+          ) : (
+            <StateMessage>Cet objectif n’existe pas ou plus.</StateMessage>
+          ))}
       </div>
     </>
   )

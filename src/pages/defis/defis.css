@@ -1,14 +1,3 @@
-.challenge-item {
-  outline: 2px solid transparent;
-  outline-offset: -2px;
-  transition: outline-color 0.15s;
-}
-
-.challenge-item:hover,
-.challenge-item.is-selected {
-  outline-color: var(--color-brand);
-}
-
 .challenge-note {
   display: inline-flex;
   align-items: flex-start;

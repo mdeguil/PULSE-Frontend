@@ -7,6 +7,7 @@ const MESSAGES: Record<string, string> = {
     'Oups, ces identifiants ne correspondent pas. Vérifiez votre adresse e-mail et votre mot de passe, puis réessayez.',
   AUTH_ACCOUNT_DISABLED: 'Votre compte est désactivé. Contactez votre administrateur.',
   AUTH_SERVICE_UNAVAILABLE: 'Le service de connexion est momentanément indisponible. Réessayez dans un instant.',
+  AUTH_INVALID_RESPONSE: 'Le service de connexion a renvoyé une réponse inattendue. Réessayez plus tard.',
   AUTH_INVALID_TOKEN: 'Votre session a expiré. Merci de vous reconnecter.',
   ACCESS_DENIED: "Vous n'avez pas accès à cette page.",
   NOT_FOUND: "Cet élément n'existe pas ou plus.",

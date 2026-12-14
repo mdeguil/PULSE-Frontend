@@ -46,7 +46,6 @@ export default function DefisPage() {
                 <ChallengeDetail
                   key={selected.challengeId}
                   challenge={selected}
-                  isJoined={selected.joined}
                   onJoin={() => join(selected.challengeId)}
                   onLeave={() => leave(selected.challengeId)}
                 />

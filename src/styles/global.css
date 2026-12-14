@@ -33,3 +33,14 @@ body {
   background-position: right 10px center;
   background-size: 12px;
 }
+
+.selectable-card {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 0.15s;
+}
+
+.selectable-card:hover,
+.selectable-card.is-selected {
+  outline-color: var(--color-brand);
+}

@@ -9,7 +9,7 @@ const NAV_ITEMS = [
 
 export default function NavBar({ activeHref }: { activeHref: string }) {
   return (
-    <nav className="flex bg-white p-[5px] shadow-card" aria-label="Navigation principale">
+    <nav className="order-last flex w-full overflow-x-auto bg-white p-[5px] shadow-card md:order-none md:w-auto" aria-label="Navigation principale">
       {NAV_ITEMS.map(({ label, href }) => {
         const isActive = href === activeHref
         return (
@@ -17,7 +17,7 @@ export default function NavBar({ activeHref }: { activeHref: string }) {
             key={href}
             to={href}
             aria-current={isActive ? 'page' : undefined}
-            className={`px-[17px] py-1.5 text-[15px] font-medium transition-colors ${isActive ? 'bg-brand text-white' : 'text-ink-soft hover:text-brand'}`}
+            className={`shrink-0 px-2.5 py-1.5 text-[14px] md:px-[17px] md:text-[15px] font-medium whitespace-nowrap transition-colors ${isActive ? 'bg-brand text-white' : 'text-ink-soft hover:text-brand'}`}
           >
             {label}
           </Link>

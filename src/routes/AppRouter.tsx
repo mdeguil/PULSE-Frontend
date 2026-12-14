@@ -30,7 +30,7 @@ export default function AppRouter() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<UserPage activeHref="/"><DashboardPage /></UserPage>} />
-          <Route path="/objectifs" element={<UserPage activeHref="/objectifs"><ObjectifsPage /></UserPage>} />
+          <Route path="/objectifs/:goalId?" element={<UserPage activeHref="/objectifs"><ObjectifsPage /></UserPage>} />
           <Route path="/defis/:challengeId?" element={<UserPage activeHref="/defis"><DefisPage /></UserPage>} />
           <Route path="/progression" element={<UserPage activeHref="/progression"><ProgressionPage /></UserPage>} />
           <Route path="/profil" element={<UserPage activeHref="/profil"><ProfilPage /></UserPage>} />

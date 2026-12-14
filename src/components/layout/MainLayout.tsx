@@ -17,10 +17,10 @@ export default function MainLayout({ activeHref, children }: MainLayoutProps) {
   return (
     <div className="min-h-svh bg-page font-sans text-ink">
       <div className="mx-auto w-full max-w-[988px] px-5 pb-16">
-        <header className="flex items-center justify-between pt-4">
+        <header className="flex flex-wrap items-center justify-between gap-y-3 pt-4">
           <Logo />
           <NavBar activeHref={activeHref} />
-          <div className="flex min-w-[110px] items-center justify-end gap-4">
+          <div className="flex items-center justify-end gap-4 md:order-last">
             {user && (
               <Link
                 to="/profil"
@@ -34,7 +34,7 @@ export default function MainLayout({ activeHref, children }: MainLayoutProps) {
             <LogoutButton />
           </div>
         </header>
-        <main className="pt-[58px]">{children}</main>
+        <main className="pt-8 md:pt-[58px]">{children}</main>
       </div>
     </div>
   )

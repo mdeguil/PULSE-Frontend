@@ -10,15 +10,15 @@ interface WelcomeBannerProps {
 
 export default function WelcomeBanner({ firstName, streakDays }: WelcomeBannerProps) {
   return (
-    <section className="relative flex h-[224px] overflow-hidden bg-surface pt-[42px] pl-11" aria-labelledby="welcome-title">
+    <section className="relative flex overflow-hidden bg-surface px-6 pt-8 pb-8 md:h-[224px] md:pt-[42px] md:pb-0 md:pl-11" aria-labelledby="welcome-title">
       <div className="relative z-10">
-        <h1 id="welcome-title" className="text-[46px] leading-tight font-bold tracking-tight text-ink">
+        <h1 id="welcome-title" className="text-[34px] leading-tight font-bold tracking-tight text-ink md:text-[46px]">
           Bonjour <HighlightedText>{firstName}</HighlightedText> !
         </h1>
         <p className="mt-2 text-[17px] text-ink-soft">Voici un aperçu de votre espace personnel.</p>
 
         {streakDays !== null && streakDays > 0 && (
-          <div className="mt-[22px] flex items-center gap-3">
+          <div className="mt-[22px] flex flex-wrap items-center gap-3">
             <p className="flex h-[43px] items-center gap-2 bg-white pr-[13px] pl-2 text-[15px] font-semibold text-ink">
               <span className="flex size-[27px] items-center justify-center bg-surface text-brand" aria-hidden="true">
                 <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
@@ -38,7 +38,7 @@ export default function WelcomeBanner({ firstName, streakDays }: WelcomeBannerPr
           </div>
         )}
       </div>
-      <PeopleIllustration className="absolute right-0 bottom-0 h-[178px] w-[470px]" />
+      <PeopleIllustration className="absolute right-0 bottom-0 hidden h-[178px] w-[470px] md:block" />
     </section>
   )
 }

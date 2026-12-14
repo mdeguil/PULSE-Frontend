@@ -2,7 +2,7 @@ import type { ChallengeStatus, ParticipationStatus } from '../../types/challenge
 import type { ContentStatus } from '../../types/content.types'
 import type { GoalStatus } from '../../types/goal.types'
 
-type Status = ChallengeStatus | ParticipationStatus | ContentStatus | GoalStatus
+export type Status = ChallengeStatus | ParticipationStatus | ContentStatus | GoalStatus
 
 const STATUS_STYLES: Record<Status, string> = {
   OPEN: 'bg-surface text-brand',
