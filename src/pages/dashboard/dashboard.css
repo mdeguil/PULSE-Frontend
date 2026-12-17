@@ -1,0 +1,19 @@
+.welcome-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  transform: rotate(-4deg) translateY(-8px);
+}
+
+.welcome-note__arrow {
+  width: 40px;
+  height: 24px;
+  margin-top: 8px;
+}
+
+.stat-card__note {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  transform: rotate(4deg);
+}

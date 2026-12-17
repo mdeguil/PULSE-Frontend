@@ -1,0 +1,12 @@
+.challenge-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  transform: rotate(-3deg);
+}
+
+.challenge-note__arrow {
+  width: 40px;
+  height: 20px;
+  margin-top: 6px;
+}

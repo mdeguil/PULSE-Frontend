@@ -1,0 +1,48 @@
+import { useNavigate } from 'react-router'
+import Button from '../../../components/ui/Button'
+import DataTable, { type Column } from './DataTable'
+import LinkButton from './LinkButton'
+import Notice from './Notice'
+import StateMessage from '../../../components/ui/StateMessage'
+import StatusBadge from '../../../components/ui/StatusBadge'
+import type { Content } from '../../../types/content.types'
+import { formatFullDate } from '../../../utils/date'
+import { useAdminData } from '../useAdminData'
+import AdminSection from './AdminSection'
+import SuccessMessage from './SuccessMessage'
+
+const COLUMNS: Column<Content>[] = [
+  { header: 'Titre', width: '31%', render: (c) => <span className="text-[15px] font-bold text-ink">{c.title}</span> },
+  { header: 'Type', width: '13%', render: (c) => c.type },
+  { header: 'Catégorie', width: '15.5%', render: (c) => c.category },
+  { header: 'Statut', width: '16%', render: (c) => <StatusBadge status={c.status} /> },
+  { header: 'Mise à jour', render: (c) => formatFullDate(c.updatedAt) },
+  { header: 'Actions', align: 'right', render: (c) => <LinkButton to={`/admin/contenus/${c.contentId}`}>Modifier</LinkButton> },
+]
+
+export default function ContentsList() {
+  const navigate = useNavigate()
+  const { contents, isLoading, error, reload } = useAdminData()
+
+  return (
+    <AdminSection
+      title="Contenus"
+      subtitle="Rédigez et publiez les articles, fiches et conseils."
+      action={
+        <Button onClick={() => navigate('/admin/contenus/nouveau')} className="px-[23px]">
+          <span className="text-[22px] leading-none font-normal" aria-hidden="true">+</span>
+          Créer un contenu
+        </Button>
+      }
+    >
+      <SuccessMessage />
+      {isLoading && <StateMessage>Chargement des contenus…</StateMessage>}
+      {!isLoading && error && <StateMessage action={<Button onClick={reload}>Réessayer</Button>}>{error}</StateMessage>}
+      {!isLoading && !error && contents.length === 0 && <StateMessage>Aucun contenu pour le moment. Créez le premier !</StateMessage>}
+      {!isLoading && !error && contents.length > 0 && (
+        <DataTable caption="Liste des contenus" columns={COLUMNS} rows={contents} getRowKey={(c) => c.contentId} />
+      )}
+      <Notice>Un contenu en brouillon (DRAFT) n’est pas visible par les salariés tant qu’il n’est pas publié.</Notice>
+    </AdminSection>
+  )
+}
